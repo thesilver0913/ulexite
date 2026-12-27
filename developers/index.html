@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>開発者ガイド — Ulexite</title>
-  <meta name="description" content="Ulexite のアプリを作る人のためのガイド。Ulexite OS の全体像、アプリの種類、層の分け方、マニフェスト、開発に必要なもの。">
+  <meta name="description" content="Ulexite のアプリ開発者向けのガイド。Ulexite OS の全体像、アプリの種類、層の分け方、マニフェスト、開発に必要なもの。">
   <meta name="theme-color" content="#f5f3ef">
   <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
   <meta property="og:title" content="開発者ガイド — Ulexite">
-  <meta property="og:description" content="Ulexite のアプリを作る人のためのガイド。アプリの種類、層の分け方、マニフェスト。">
+  <meta property="og:description" content="Ulexite のアプリ開発者向けのガイド。アプリの種類、層の分け方、マニフェスト。">
   <meta property="og:type" content="article">
   <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
@@ -50,8 +50,8 @@
         <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><span>開発者ガイド</span>
       </nav>
       <h1 class="page-title">開発者ガイド</h1>
-      <p class="page-lead">Ulexite のアプリを作る人のためのガイドです。Ulexite OS の仕組み、アプリの作り方、守ること、公開のしかたをまとめています。</p>
-      <p class="page-meta"><span>日本語のみ</span><span>書き途中の章があります</span></p>
+      <p class="page-lead">Ulexite のアプリ開発者向けのガイドです。Ulexite OS の仕組み、アプリの作り方、遵守事項、公開方法をまとめています。</p>
+      <p class="page-meta"><span>日本語のみ</span><span>一部の章は執筆中</span></p>
     </div>
   </div>
 
@@ -64,9 +64,9 @@
     <p class="quote__en" lang="en">Constraint is the mother of ingenuity;<br>ingenuity, the mother of technology.</p>
 
     <div class="note">
-      <p><strong>このガイドは書き途中です。</strong>準備中の章は「準備中」と書いています。ワールドに Ulexite TV を置くだけの人は<a href="../guide/index.html">導入ガイド</a>を読んでください。</p>
+      <p><strong>このガイドは執筆中です。</strong>準備中の章は「準備中」と書いています。ワールドに Ulexite TV を置くだけの人は<a href="../guide/index.html">導入ガイド</a>をご覧ください。</p>
       <p>ガイドは日本語だけですが、アプリ名などの英語表記は必要です。アプリストアの表示に使うため、マニフェストの <code>name</code> は <code>ja</code> と <code>en</code> の両方が必須です（<a href="reference.html">9章</a>）。</p>
-      <p><strong>いまの状況：</strong>Ulexite TV は、テスト版を試してくださる方に個別にお渡ししている段階です。VCC と BOOTH からの配布は、公開の準備ができてから始めます。アプリを作るための開発キット（<code>vrc.ulexite.devkit</code>）も、公開に合わせて配る予定です。<strong>そのため、いまはまだ外部の方がアプリを作り始めることはできません。</strong></p>
+      <p><strong>現在の状況：</strong>Ulexite TV は、テスト版を試してくださる方に個別にお渡ししている段階です。VCC と BOOTH からの配布は、公開の準備ができてから始めます。アプリを作るための開発キット（<code>vrc.ulexite.devkit</code>）も、公開に合わせて配布する予定です。<strong>そのため、現在はまだ外部の方がアプリの開発を始めることはできません。</strong></p>
     </div>
 
     <h2>章の一覧</h2>
@@ -82,7 +82,7 @@
           <tr><td><a href="design.html">6. デザイン言語</a></td><td>色、文字、形、端末ごとの決まり</td><td>読めます</td></tr>
           <tr><td><a href="rules.html">7. 守ること</a></td><td>重くしない決まり、保存の予算、外部サービスの決まり、権限</td><td>読めます</td></tr>
           <tr><td>8. 公開する</td><td>マニフェスト、ストアへの申請と審査、提携アプリ、有料アプリ</td><td>準備中</td></tr>
-          <tr><td><a href="reference.html">9. リファレンス</a></td><td>マニフェストの全項目、App Services の窓口、部品の一覧、テーマの色、アイコン</td><td>読めます</td></tr>
+          <tr><td><a href="reference.html">9. リファレンス</a></td><td>マニフェストの全項目、App Services の API、部品の一覧、テーマの色、アイコン</td><td>公開</td></tr>
         </tbody>
       </table>
     </div>
@@ -90,7 +90,7 @@
     <p>用語の意味は、この章の最後の<a href="#terms">用語</a>にまとめています。</p>
 
     <h2 id="what">Ulexite とは</h2>
-    <p>Ulexite は、VRChat の中で使う家電と端末のシリーズです。最初の製品は Android TV 風のテレビ（セットトップボックス）<strong>Ulexite TV</strong> で、ワールドに置いて、リモコンで操作します。動画の再生と同期は VizVid が受け持ち、Ulexite は「テレビを見る体験」（ホーム画面、リモコン、アプリ）を受け持ちます。</p>
+    <p>Ulexite は、VRChat の中で使う家電と端末のシリーズです。最初の製品は Android TV 風のテレビ（セットトップボックス）<strong>Ulexite TV</strong> で、ワールドに置いて、リモコンで操作します。動画の再生と同期は VizVid が担当し、Ulexite は「テレビを見る体験」（ホーム画面、リモコン、アプリ）を担当します。</p>
     <p>これらの製品で動く共通の仕組みを <strong>Ulexite OS</strong> と呼びます。アプリは Ulexite OS の上で動きます。</p>
 
     <h2 id="environments">動く場所</h2>
@@ -100,17 +100,17 @@
     <p>アプリの作り方は2つあります。両方を組み合わせることもできます。</p>
 
     <h3>データで書くアプリ（declarative）</h3>
-    <p>画面を「決まった型と部品の組み合わせ」で JSON に書き、表示する値は feed（データの JSON ファイル）から読みます。<strong>プログラムは書きません。</strong></p>
+    <p>画面を「定型の画面と部品の組み合わせ」で JSON に書き、表示する値は feed（データの JSON ファイル）から読みます。<strong>プログラムは書きません。</strong></p>
     <ul>
       <li>向いているもの：天気、航空気象（METAR）、運行情報、ニュース、ランキングなど「データを見る」アプリ</li>
-      <li>良いところ：安全で、審査も通りやすい。重くなりにくい</li>
-      <li>できないこと：ゲーム、凝った動き、自由な配置、端末の上での計算（計算はサーバーで済ませておく）</li>
+      <li>利点：安全で、審査も通りやすい。負荷を抑えやすい</li>
+      <li>不向きなもの：ゲーム、凝った動き、自由な配置、端末上での計算（計算はサーバー側で行う）</li>
     </ul>
     <p>部品の <code>image</code>・<code>chart</code>・<code>button</code>・<code>custom</code> と、画面の型の <code>grid</code> は準備中です（4章の部品の表）。</p>
     <p><a href="declarative.html">4章 データで書くアプリ</a></p>
 
     <h3>プログラムを書くアプリ（native）</h3>
-    <p>画面とふるまいを、環境ごとにプログラムで書きます。</p>
+    <p>画面と動作を、環境ごとにプログラムで書きます。</p>
     <ul>
       <li>ワールド環境：UdonSharp（U#）で書きます。画面はエディタ上で作って焼き込みます</li>
       <li>向いているもの：ゲーム、メディア再生、時計・タイマーのような動きのあるもの</li>
@@ -118,17 +118,17 @@
     </ul>
     <p><a href="world-native.html">3章 ワールドのアプリ（U#）</a></p>
 
-    <h3>どれを選ぶか</h3>
+    <h3>選び方</h3>
     <pre class="code"><code>データを見せるだけ？ ──はい──→ データで書くアプリ
    │いいえ
    ↓
-一部だけ動きのある部品が要る？ ──はい──→ データで書くアプリ ＋ custom 部品（U#）
+一部だけ動きのある部品が必要？ ──はい──→ データで書くアプリ ＋ custom 部品（U#）
    │いいえ
    ↓
 プログラムを書くアプリ（native）</code></pre>
-    <p>迷ったら、まずデータで書くアプリで作れないか考えてください。Ulexite が一番勧める形です。</p>
+    <p>迷ったら、まずデータで書くアプリで作れないか考えてください。Ulexite が最も推奨する形です。</p>
     <div class="note">
-      <p>2章（最初のアプリを作る）と8章（公開する）は準備中です。当面は、<a href="declarative.html">4章</a>の「確かめ方」と、見本のアプリ（時計・天気）を手がかりにしてください。</p>
+      <p>2章（最初のアプリを作る）と8章（公開する）は準備中です。当面は、<a href="declarative.html">4章</a>の「確認方法」と、サンプルアプリ（時計・天気）を手がかりにしてください。</p>
     </div>
 
     <h2 id="layers">層の分け方</h2>
@@ -144,10 +144,10 @@
 ├───────────────────────────────┤
 │ Ulexite System（OS の土台）         │
 └───────────────────────────────┘</code></pre>
-    <p><strong>アプリが使ってよいのは Ulexite App Services だけです。</strong>シェルや土台を直接呼んではいけません（ストアの審査で確かめます）。App Services には、データの読み込み、画像、通知、保存、再生、アプリ間の呼び出し、テーマの色などの窓口があります。</p>
+    <p><strong>アプリが使ってよいのは Ulexite App Services だけです。</strong>シェルや土台を直接呼んではいけません（ストアの審査で確認します）。App Services には、データの読み込み、画像、通知、保存、再生、アプリ間の呼び出し、テーマの色などの API があります。</p>
 
     <h2 id="manifest">アプリのマニフェスト</h2>
-    <p>どのアプリも、パッケージの直下に <code>ulexite-app.json</code>（マニフェスト）を置きます。アプリの ID・名前・バージョン・作者・種類・対応する端末・使うデータ・保存の予算などを書くファイルで、アプリ情報の画面やストアのページもここから作られます。</p>
+    <p>どのアプリも、パッケージの直下に <code>ulexite-app.json</code>（マニフェスト）を置きます。アプリの ID・名前・バージョン・作者・種類・対応する端末・使うデータ・保存容量の上限などを書くファイルで、アプリ情報の画面やストアのページもここから作られます。</p>
     <pre class="code"><code>{
   "manifestVersion": 1,
   "id": "weather",
@@ -162,9 +162,9 @@
 }</code></pre>
     <p>全項目は<a href="reference.html">リファレンス（9章）</a>にまとめています。</p>
 
-    <h2 id="distribute">配り方</h2>
+    <h2 id="distribute">配布方法</h2>
     <ul>
-      <li><strong>ワールド環境</strong>：アプリは VPM パッケージ（<code>vrc.ulexite.app.&lt;アプリID&gt;</code>）です。ワールドの制作者が Unity のアプリストア（エディタ拡張）から入れて、ワールドを上げ直すと訪問者に届きます。公開後のワールドの中で、アプリを入れ替えることはできません</li>
+      <li><strong>ワールド環境</strong>：アプリは VPM パッケージ（<code>vrc.ulexite.app.&lt;アプリID&gt;</code>）です。ワールドの制作者が Unity のアプリストア（エディタ拡張）から入れて、ワールドを再アップロードすると訪問者に届きます。公開後のワールドの中で、アプリを入れ替えることはできません</li>
       <li>最初は公式アプリと、Ulexite が審査した<strong>提携アプリ</strong>だけを受け付けます（8章。準備中）</li>
     </ul>
 
@@ -175,7 +175,7 @@
       <li>VizVid（<code>idv.jlchntoz.vvmw</code>）1.8.2</li>
       <li>Ulexite TV（<code>vrc.ulexite.tv</code>）</li>
     </ul>
-    <p>これらをまとめて入れられる <strong>Ulexite 開発キット</strong>（<code>vrc.ulexite.devkit</code>）があります。VCC で1つ入れると、上の全部と、Ulexite Emulator、「新しいアプリ」ウィザード、見本のアプリ（ハローワールド・天気）、テスト用のシーン、申請の前の検査がそろいます。入れると最初に「足りないもの」の確認窓が開きます。</p>
+    <p>これらをまとめて入れられる <strong>Ulexite 開発キット</strong>（<code>vrc.ulexite.devkit</code>）があります。VCC で1つ入れると、上記のすべてと、Ulexite Emulator、「新しいアプリ」ウィザード、サンプルアプリ（ハローワールド・天気）、テスト用のシーン、申請前の検査がそろいます。入れると最初に「不足しているもの」の確認ウィンドウが開きます。</p>
     <p>開発キットの VCC への配布は、Ulexite TV の公開に合わせて始めます。</p>
 
     <h2 id="terms">用語</h2>
@@ -186,14 +186,14 @@
           <tr><td>端末</td><td>Ulexite OS が動く1台。テレビなど</td></tr>
           <tr><td>シェル</td><td>端末ごとのホーム画面と画面の枠</td></tr>
           <tr><td>feed</td><td>アプリが読むデータの JSON。公式のアプリは共通サーバーに、ほかの作者のアプリは自分で用意した信頼済みドメイン（自分の GitHub Pages など）に置く</td></tr>
-          <tr><td>共通の feed</td><td>どのアプリからも読める feed（地震・津波・警報など）。OS が1分おきに読んでいる。用意するのは Ulexite 公式だけ</td></tr>
+          <tr><td>共通の feed</td><td>どのアプリからも読める feed（地震・津波・警報など）。OS が1分おきに読んでいる。提供するのは Ulexite 公式のみ</td></tr>
           <tr><td>操作する人</td><td>その端末のリモコンを持っている人。画面の状態のオーナー</td></tr>
           <tr><td>焼き込み</td><td>エディタで作ったもの（画面・URL）をワールドに固定して入れること。Udon は実行中に URL を作れないため、URL はすべて焼き込む</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>このガイドと他の文書</h2>
+    <h2>このガイドと関連文書</h2>
     <ul>
       <li><a href="../guide/index.html">導入ガイド</a> — ワールドにテレビを置く人のための説明</li>
       <li><a href="../releases/index.html">リリースノート</a> — バージョンごとの変更</li>

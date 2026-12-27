@@ -50,7 +50,7 @@
         <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><span>不具合の報告</span>
       </nav>
       <h1 class="page-title">不具合の報告</h1>
-      <p class="page-lead">Ulexite TV の不具合と、今後に活かせるご要望を受け付けています。分かるところだけで大丈夫です。<strong>個別の返信はしません</strong>。使い方の質問は<a href="../guide/index.html">導入ガイド</a>へ。</p>
+      <p class="page-lead">Ulexite TV の不具合と、今後に活かせるご要望を受け付けています。分かる範囲でご記入ください。<strong>個別の返信はしません</strong>。使い方の質問は<a href="../guide/index.html">導入ガイド</a>へ。</p>
     </div>
   </div>
 
@@ -71,7 +71,7 @@
       <div class="field">
         <label for="version">Ulexite TV のバージョン<span class="required">必須</span></label>
         <input type="text" id="version" name="version" required maxlength="40" placeholder="例：0.3.0" autocomplete="off">
-        <p class="field__hint">「Tools → Ulexite → 設定」の右上に出ています。</p>
+        <p class="field__hint">「Tools → Ulexite → 設定」の右上に表示されています。</p>
       </div>
 
       <fieldset class="field">
@@ -90,13 +90,13 @@
       </div>
 
       <div class="field">
-        <label for="body">起きたこと<span class="required">必須</span></label>
-        <textarea id="body" name="body" required minlength="10" maxlength="5000" placeholder="何をしたら、何が起きたか。期待した動きも書いてください。"></textarea>
+        <label for="body">発生した現象<span class="required">必須</span></label>
+        <textarea id="body" name="body" required minlength="10" maxlength="5000" placeholder="行った操作と、発生した現象。期待した動作もご記入ください。"></textarea>
       </div>
 
       <div class="field">
         <label for="error">エラーの内容</label>
-        <textarea id="error" name="error" maxlength="10000" placeholder="Unity の Console の赤い行、VRChat のログなど。長いときは Gist / Pastebin の URL を書いてください。"></textarea>
+        <textarea id="error" name="error" maxlength="10000" placeholder="Unity の Console の赤い行、VRChat のログなど。長いときは Gist / Pastebin の URL をご記入ください。"></textarea>
         <p class="field__hint">VRChat のログ：<code>%USERPROFILE%\AppData\LocalLow\VRChat\VRChat\output_log_*.txt</code></p>
       </div>
 
@@ -122,7 +122,7 @@
 
     <div class="form__done" id="done" hidden>
       <h2>ありがとうございました。</h2>
-      <p>内容は、不具合の確認と改善に使います。</p>
+      <p>内容は、不具合の確認と改善に使用します。</p>
       <p class="form__note">あわせて、<a href="../guide/index.html">導入ガイド</a>と<a href="../releases/index.html">リリースノート</a>もどうぞ。</p>
     </div>
 
@@ -239,7 +239,7 @@
           done.scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       }).catch(function () {
-        setStatus('送信できませんでした。時間をおいて、もう一度お試しください。うまくいかないときは X の @UlexiteOfficial まで。', 'error');
+        setStatus('送信できませんでした。時間をおいて、もう一度お試しください。解決しないときは、X の @UlexiteOfficial までご連絡ください。', 'error');
         submit.disabled = false;
       });
     });

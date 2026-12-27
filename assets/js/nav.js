@@ -19,10 +19,10 @@
         { title: '見る', links: [
           { label: 'Ulexite TV とは', note: 'テレビの全体像', href: 'index.html#tv' },
           { label: 'できること', note: 'アプリ・操作・置き場所', href: 'index.html#features' },
-          { label: 'Ulexite Store', note: '触って試せるデモワールド', href: 'index.html#store' }
+          { label: 'Ulexite Store', note: '実際に操作できるデモワールド', href: 'index.html#store' }
         ] },
         { title: 'これから', links: [
-          { label: 'アプリ', note: '入っているアプリと、これから', href: 'index.html#apps' },
+          { label: 'アプリ', note: '搭載アプリと、開発中のアプリ', href: 'index.html#apps' },
           { label: 'ロードマップ', note: 'Ulexite のこれから', href: 'index.html#roadmap' }
         ] }
       ]
@@ -32,11 +32,11 @@
       title: '入手する。',
       lead: 'Ulexite TV 0.4.0（ベータ版）を、VCC と BOOTH で公開中です。',
       groups: [
-        { title: 'いま', links: [
+        { title: '現在', links: [
           { label: '入手方法', note: 'VCC と BOOTH', href: 'index.html#get' },
           { label: 'VCC に追加', note: 'Ulexite のリポジトリ', href: 'vcc://vpm/addRepo?url=https%3A%2F%2Fthesilver0913.github.io%2Fulexite-store%2Findex.json', external: true },
-          { label: 'VizVid を追加', note: '動画の依存', href: 'vcc://vpm/addRepo?url=https%3A%2F%2Fxtlcdn.github.io%2Fvpm%2Findex.json', external: true },
-          { label: '導入ガイド', note: 'ワールドへの入れ方', href: 'guide/index.html' }
+          { label: 'VizVid を追加', note: '動画の再生に必要', href: 'vcc://vpm/addRepo?url=https%3A%2F%2Fxtlcdn.github.io%2Fvpm%2Findex.json', external: true },
+          { label: '導入ガイド', note: 'ワールドへの導入方法', href: 'guide/index.html' }
         ] },
         { title: 'ショップ', links: [
           { label: 'BOOTH で見る', note: '商品ページ', href: 'https://ulexite.booth.pm/items/9027626', external: true }

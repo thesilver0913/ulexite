@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>導入ガイド — Ulexite TV</title>
-  <meta name="description" content="Ulexite TV をワールドに置くまでの手順。必要なもの、入れ方、画面の映し方、リモコンの使い方、わかっている制限をまとめています。">
+  <meta name="description" content="Ulexite TV をワールドに置くまでの手順。必要なもの、導入方法、画面の表示方法、リモコンの使い方、既知の制限をまとめています。">
   <meta name="theme-color" content="#f5f3ef">
   <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
   <meta property="og:title" content="導入ガイド — Ulexite TV">
-  <meta property="og:description" content="Ulexite TV をワールドに置くまでの手順。必要なもの、入れ方、画面の映し方、リモコンの使い方。">
+  <meta property="og:description" content="Ulexite TV をワールドに置くまでの手順。必要なもの、導入方法、画面の表示方法、リモコンの使い方。">
   <meta property="og:type" content="article">
   <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
@@ -50,7 +50,7 @@
         <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><span>導入ガイド</span>
       </nav>
       <h1 class="page-title">導入ガイド</h1>
-      <p class="page-lead">Ulexite TV は、VRChat のワールドに置くテレビです。ワールドにある動画プレイヤーの画面に、本体の電源を入れているあいだだけ Ulexite の画面を映します。</p>
+      <p class="page-lead">Ulexite TV は、VRChat のワールドに置くテレビです。本体の電源が入っている間だけ、ワールドにある動画プレイヤーの画面に Ulexite の画面を表示します。</p>
       <p class="page-meta"><span class="badge">ベータ版 0.4.0</span><span>最終更新：2026年11月2日</span></p>
     </div>
   </div>
@@ -62,19 +62,19 @@
       <ol>
         <li><a href="#before">はじめに</a></li>
         <li><a href="#needs">必要なもの</a></li>
-        <li><a href="#install">入れ方（VCC）</a></li>
+        <li><a href="#install">導入方法（VCC）</a></li>
         <li><a href="#booth">BOOTH</a></li>
-        <li><a href="#screen">画面の映し方</a></li>
+        <li><a href="#screen">画面の表示方法</a></li>
         <li><a href="#howto">使い方</a></li>
         <li><a href="#video">動画アプリを使うとき</a></li>
-        <li><a href="#limits">わかっている制限</a></li>
-        <li><a href="#trouble">うまくいかないとき</a></li>
+        <li><a href="#limits">既知の制限</a></li>
+        <li><a href="#trouble">トラブルシューティング</a></li>
         <li><a href="#license">ライセンスと応援</a></li>
       </ol>
     </nav>
 
     <h2 id="before">はじめに</h2>
-    <p>Ulexite TV は、VRChat のワールドに置く、Android TV 風のテレビ（セットトップボックス）です。ホームにアプリが並び、リモコンの十字キーと決定だけで操作できます。動画の再生と同期は <a href="https://xtlcdn.github.io/VizVid/" rel="noopener">VizVid</a>（MIT ライセンス）が受け持ち、Ulexite は「テレビを見る体験」を受け持ちます。</p>
+    <p>Ulexite TV は、VRChat のワールドに置く、Android TV 風のテレビ（セットトップボックス）です。ホームにアプリが並び、リモコンの十字キーと決定だけで操作できます。動画の再生と同期は <a href="https://xtlcdn.github.io/VizVid/" rel="noopener">VizVid</a>（MIT ライセンス）が担当し、Ulexite は「テレビを見る体験」を担当します。</p>
     <p>Ulexite TV 0.4.0（ベータ版）を、VCC と BOOTH で公開中です。<a href="https://vrchat.com/home/world/wrld_aeeca037-b839-4343-af76-f7ad958c8e34/info" target="_blank" rel="noopener"><strong>Ulexite Store</strong></a>（デモワールド）は、VRChat の Community Labs で公開しています。</p>
 
     <div class="note">
@@ -85,20 +85,20 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>もの</th><th>バージョン・用意のしかた</th></tr>
+          <tr><th>項目</th><th>バージョン・入手方法</th></tr>
         </thead>
         <tbody>
           <tr><td>Unity</td><td>2022.3.22f1</td></tr>
           <tr><td>VRChat Worlds SDK</td><td>3.10.5 以上（UdonSharp は SDK に含まれます）</td></tr>
           <tr><td>VizVid（<code>idv.jlchntoz.vvmw</code>）</td><td>1.8.2 以上 1.9 未満。<a href="https://xtlcdn.github.io/VizVid/docs/" rel="noopener">公式の説明</a>に沿って VCC から追加します</td></tr>
           <tr><td>VCC（VRChat Creator Companion）</td><td>ワールドのプロジェクトを作るのに使います</td></tr>
-          <tr><td>YouTube のロゴ</td><td>動画アプリを使う場合に入れます。公式のブランドページから別途ダウンロードします（手順は<a href="#video">動画アプリを使うとき</a>）</td></tr>
+          <tr><td>YouTube のロゴ</td><td>動画アプリを使う場合に必要です。公式のブランドページから別途ダウンロードします（手順は<a href="#video">動画アプリを使うとき</a>）</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="install">入れ方（VCC）</h2>
-    <p>VCC に <a href="vcc://vpm/addRepo?url=https%3A%2F%2Fthesilver0913.github.io%2Fulexite-store%2Findex.json">Ulexite の VPM リポジトリ</a>と、<a href="vcc://vpm/addRepo?url=https%3A%2F%2Fxtlcdn.github.io%2Fvpm%2Findex.json">VizVid の VPM リポジトリ</a>を追加してから入れます。</p>
+    <h2 id="install">導入方法（VCC）</h2>
+    <p>VCC に <a href="vcc://vpm/addRepo?url=https%3A%2F%2Fthesilver0913.github.io%2Fulexite-store%2Findex.json">Ulexite の VPM リポジトリ</a>と、<a href="vcc://vpm/addRepo?url=https%3A%2F%2Fxtlcdn.github.io%2Fvpm%2Findex.json">VizVid の VPM リポジトリ</a>を追加してから導入します。</p>
     <ol class="steps steps--wide">
       <li>
         <h3>Ulexite のリポジトリを追加する</h3>
@@ -106,11 +106,11 @@
       </li>
       <li>
         <h3>VizVid のリポジトリも追加する</h3>
-        <p>上の「VizVid の VPM リポジトリ」を開いて追加します。未追加だと、Ulexite TV の依存が解決できません。</p>
+        <p>上の「VizVid の VPM リポジトリ」を開いて追加します。未追加の場合、Ulexite TV の依存関係を解決できません。</p>
       </li>
       <li>
-        <h3>ワールドのプロジェクトに Ulexite TV を入れる</h3>
-        <p>VCC のプロジェクトで「Ulexite TV」を追加します。動画・URL プレイヤー・VRC 放送局・ライブラリ・時計・天気の6アプリは、依存で一緒に入ります。</p>
+        <h3>ワールドのプロジェクトに Ulexite TV を追加する</h3>
+        <p>VCC のプロジェクトで「Ulexite TV」を追加します。動画・URLプレイヤー・VRC放送局・ライブラリ・時計・天気の6アプリは、依存関係で一緒に入ります。</p>
       </li>
       <li>
         <h3>Unity でプロジェクトを開く</h3>
@@ -118,55 +118,55 @@
       </li>
       <li>
         <h3>VizVid のプレイヤーを置く</h3>
-        <p>VizVid の説明に沿って、プレイヤーをシーンに1つ置きます。VizVid の画面や操作パネルは使わないので、見えないところに置いても大丈夫です。<strong>音は VizVid のスピーカーから出るので、スピーカーは映す画面の近くに置いてください。</strong></p>
+        <p>VizVid の説明に沿って、プレイヤーをシーンに1つ置きます。VizVid の画面や操作パネルは使わないので、見えない場所に置いてもかまいません。<strong>音は VizVid のスピーカーから出るので、スピーカーは表示先の画面の近くに置いてください。</strong></p>
       </li>
       <li>
         <h3>テレビを置く</h3>
         <p>メニューの「Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）」を押します。テレビ本体・画面・リモコンができます。位置と向きは、親のオブジェクトごと動かして合わせます。</p>
       </li>
       <li>
-        <h3>映す画面を選ぶ</h3>
-        <p>「Tools → Ulexite → 設定」を開き、左の「はじめに」を選びます。「セットトップボックス版」の欄で、Hierarchy から既存のプレイヤーのスクリーン（画面のオブジェクト）を選び、「選んでいる物を足す」を押します。マテリアルが複数ある画面は、映像が出ているマテリアルを選んでください。</p>
+        <h3>表示先の画面を選ぶ</h3>
+        <p>「Tools → Ulexite → 設定」を開き、左の「はじめに」を選びます。「セットトップボックス版」の欄で、Hierarchy から既存のプレイヤーのスクリーン（画面のオブジェクト）を選び、「選択中のオブジェクトを追加」を押します。マテリアルが複数ある画面は、映像が出ているマテリアルを選んでください。</p>
       </li>
       <li>
         <h3>テレビに反映する</h3>
-        <p>「テレビに反映（作り直す）」を押します（上のメニューの「Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）」と同じ働きです）。リモコンがなければ本体の右隣に自動で作られます。</p>
-        <p>「U# をコンパイルし直しています」と出たら、Console に「Compile of … scripts finished」が出てから、もう一度押してください。</p>
+        <p>「テレビに反映（作り直す）」を押します（上のメニューの「Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）」と同じ動作です）。リモコンがなければ本体の右隣に自動で作られます。</p>
+        <p>「U# をコンパイルし直しています」と表示されたら、Console に「Compile of … scripts finished」が表示されてから、もう一度押してください。</p>
       </li>
       <li>
-        <h3>確かめる</h3>
-        <p>シーンを保存し（<span class="kbd">Ctrl</span>＋<span class="kbd">S</span>）、VRChat SDK の「Build &amp; Test」で確かめます。</p>
+        <h3>動作を確認する</h3>
+        <p>シーンを保存し（<span class="kbd">Ctrl</span>＋<span class="kbd">S</span>）、VRChat SDK の「Build &amp; Test」で動作を確認します。</p>
       </li>
     </ol>
-    <p>左右・上下が逆に映るときは、<code>Assets/Ulexite/Generated/SetTopBox/UlexiteScreen.mat</code> の Tiling を -1 にしてください。</p>
+    <p>左右・上下が逆に表示されるときは、<code>Assets/Ulexite/Generated/SetTopBox/UlexiteScreen.mat</code> の Tiling を -1 にしてください。</p>
 
     <h2 id="booth">BOOTH</h2>
     <div class="note">
-      <p>BOOTH の商品ページからも入れます：<a href="https://ulexite.booth.pm/items/9027626" rel="noopener">Ulexite TV（BOOTH）</a></p>
+      <p>BOOTH の商品ページからも入手できます：<a href="https://ulexite.booth.pm/items/9027626" rel="noopener">Ulexite TV（BOOTH）</a></p>
     </div>
 
-    <h2 id="screen">画面の映し方</h2>
+    <h2 id="screen">画面の表示方法</h2>
     <p>今は<strong>ワールドにある画面に映す</strong>形です。カメラで描いた映像を、その画面のマテリアルに差し替えます。</p>
     <ul>
-      <li>テレビを置くだけで、ワールドの見た目は変わりません（電源を入れるまで、元のプレイヤーの画面が見えています）</li>
-      <li>映した先の画面では、レーザーで押す操作はできません。操作はリモコンで行います</li>
+      <li>テレビを置いただけでは、ワールドの外観は変わりません（電源を入れるまで、元のプレイヤーの画面が表示されます）</li>
+      <li>表示先の画面では、レーザーによる操作はできません。操作はリモコンで行います</li>
       <li>本体と画面は、いくつでも置けます。本体ごとに別のテレビとして動きます</li>
     </ul>
-    <p>画面つきの形（同梱の画面に UI を置く形）は準備中です。</p>
+    <p>画面付きの方式（同梱の画面に UI を表示する方式）は準備中です。</p>
 
     <h2 id="howto">使い方</h2>
     <h3>電源</h3>
-    <p>本体の手前左の電源マークを押します（オンでランプが青、オフで灰色）。ワールドに入ったときはオフで、元のプレイヤーの画面が見えています。</p>
+    <p>本体の手前左の電源マークを押します（オンでランプが青、オフで灰色）。ワールドに入ったときはオフで、元のプレイヤーの画面が表示されます。</p>
 
     <h3>リモコン</h3>
-    <p>リモコンを持ってから<strong>操作モード</strong>に入ります（VR は A ボタン、デスクトップはスペースか Tab）。持っただけでは歩けます。</p>
+    <p>リモコンを持ってから<strong>操作モード</strong>に入ります（VR は A ボタン、デスクトップはスペースか Tab）。持っているだけなら、通常どおり歩けます。</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>したいこと</th><th>VR</th><th>デスクトップ</th></tr></thead>
+        <thead><tr><th>操作</th><th>VR</th><th>デスクトップ</th></tr></thead>
         <tbody>
-          <tr><td>選ぶ場所を動かす</td><td>左スティック</td><td>矢印キー</td></tr>
-          <tr><td>決める</td><td>持っている手のトリガー</td><td>Enter</td></tr>
-          <tr><td>操作モードに入る</td><td>A ボタン</td><td>スペースか Tab</td></tr>
+          <tr><td>フォーカスの移動</td><td>左スティック</td><td>矢印キー</td></tr>
+          <tr><td>決定</td><td>持っている手のトリガー</td><td>Enter</td></tr>
+          <tr><td>操作モードの切り替え</td><td>A ボタン</td><td>スペースか Tab</td></tr>
         </tbody>
       </table>
     </div>
@@ -179,31 +179,31 @@
     <p>操作するとき、リモコンを持っている人がテレビと再生の操作権を持ちます。ほかの人がレーザーで押したときは、その人が画面の操作権を持ちます（リモコンの持ち主は変わりません）。</p>
 
     <h2 id="video">動画アプリを使うとき</h2>
-    <p>動画アプリでは、YouTube の公式ロゴを同梱していません。「Tools → Ulexite → 設定」の「はじめに」にある「YouTube のロゴ」の欄で、次の順に入れてください。</p>
+    <p>動画アプリでは、YouTube の公式ロゴを同梱していません。「Tools → Ulexite → 設定」の「はじめに」にある「YouTube のロゴ」の欄で、次の手順で追加してください。</p>
     <ol>
       <li>「ブランドリソースのページを開く」でガイドラインを確認し、暗い背景用のロゴ（PNG、または zip）をダウンロードする</li>
       <li>「ダウンロードしたファイルから入れる…」でそのファイルを選ぶ（<code>Assets/Ulexite/Brand/</code> に入り、テレビを作り直します）</li>
     </ol>
-    <p>ロゴは改変しないでください。動画アプリを初めて使うときは、YouTube API Services を使うことの案内が出ます。</p>
+    <p>ロゴは改変しないでください。動画アプリを初めて使うときは、YouTube API Services の利用に関する案内が表示されます。</p>
 
-    <h2 id="limits">わかっている制限</h2>
+    <h2 id="limits">既知の制限</h2>
     <ul>
-      <li>映した先の画面では、レーザーで押す操作はできません（操作はリモコンで行います）</li>
+      <li>表示先の画面では、レーザーによる操作はできません（操作はリモコンで行います）</li>
       <li>Ulexite の電源を入れても、元のプレイヤーの音は止まりません。両方を流すと音が重なります</li>
-      <li>映す画面が曲面だったり、プレイヤーがマテリアルそのものを入れ替える作りだったりすると、うまく映らないことがあります</li>
+      <li>表示先の画面が曲面の場合や、プレイヤーがマテリアル自体を入れ替える仕組みの場合は、正しく表示されないことがあります</li>
       <li>対応は PC（VR・デスクトップ）です。Quest 単体での動作は確認中です</li>
     </ul>
 
-    <h2 id="trouble">うまくいかないとき</h2>
+    <h2 id="trouble">トラブルシューティング</h2>
     <ul>
-      <li>まず「Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）」を押し、シーンを保存してから Build &amp; Test で確かめてください</li>
-      <li>画面が上下・左右に逆に映るときは、<code>UlexiteScreen.mat</code> の Tiling を -1 にします</li>
+      <li>まず「Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）」を押し、シーンを保存してから Build &amp; Test で確認してください</li>
+      <li>画面が上下・左右逆に表示されるときは、<code>UlexiteScreen.mat</code> の Tiling を -1 にします</li>
       <li>U# をコンパイルし直している間は、Console の「Compile of … scripts finished」を待ってからもう一度押します</li>
     </ul>
-    <p>不具合を見つけたら、次のものを添えて<a href="../contact/index.html">不具合の報告フォーム</a>へお送りください（返信はしません）。</p>
+    <p>不具合を見つけたら、次の情報を添えて<a href="../contact/index.html">不具合の報告フォーム</a>へお送りください（返信はしません）。</p>
     <ul>
       <li>Ulexite TV のバージョン（「Tools → Ulexite → 設定」の右上）</li>
-      <li>起きたこと、やった操作</li>
+      <li>発生した現象と、行った操作</li>
       <li>Unity の Console の赤い行（エディタで起きたとき）、または VRChat のログ（<code>%USERPROFILE%\AppData\LocalLow\VRChat\VRChat\output_log_*.txt</code>）</li>
     </ul>
 
@@ -214,8 +214,8 @@
       <li>ワールドでの利用（商用のワールド・有料イベントでも使えます）</li>
       <li>クレジットの表記は任意</li>
     </ul>
-    <p>販売はできません。改変したものに Ulexite の名前とロゴは使えません。くわしくは<a href="https://thesilver0913.github.io/ulexite-catalog/license.html" rel="noopener">利用規約（VN3 ライセンス）</a>を見てください。</p>
-    <p>気に入ったら、<a href="https://ulexite.booth.pm/items/9027626" rel="noopener">BOOTH のお布施</a>で開発を支えていただけるとうれしいです。</p>
+    <p>販売はできません。改変したものに Ulexite の名前とロゴは使えません。詳細は<a href="https://thesilver0913.github.io/ulexite-catalog/license.html" rel="noopener">利用規約（VN3 ライセンス）</a>をご覧ください。</p>
+    <p>気に入ったら、<a href="https://ulexite.booth.pm/items/9027626" rel="noopener">BOOTH のお布施</a>で開発を支援していただけると幸いです。</p>
 
     <h2>次に読む</h2>
     <ul>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>データで書くアプリ — Ulexite 開発者ガイド</title>
-  <meta name="description" content="プログラムを書かずに JSON の定義だけで作るアプリの書き方。画面の型、部品、値のはめ込み、feed の形、確かめ方。">
+  <meta name="description" content="プログラムを書かずに JSON の定義だけで作るアプリの書き方。画面の型、部品、値の埋め込み、feed の形、確認方法。">
   <meta name="theme-color" content="#f5f3ef">
   <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
   <meta property="og:title" content="データで書くアプリ — Ulexite 開発者ガイド">
-  <meta property="og:description" content="画面の型、部品、値のはめ込み、feed の形、確かめ方。">
+  <meta property="og:description" content="画面の型、部品、値の埋め込み、feed の形、確認方法。">
   <meta property="og:type" content="article">
   <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
@@ -50,7 +50,7 @@
         <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><a href="index.html">開発者ガイド</a><span aria-hidden="true">/</span><span>4. データで書くアプリ</span>
       </nav>
       <h1 class="page-title">データで書くアプリ</h1>
-      <p class="page-lead">プログラムを書かずに、JSON の定義だけで作るアプリです。天気アプリの見本を教材にして、書き方を順に説明します。</p>
+      <p class="page-lead">プログラムを書かずに、JSON の定義だけで作るアプリです。天気アプリのサンプルを教材にして、書き方を順に説明します。</p>
       <p class="page-meta"><span class="eyebrow">Chapter 4</span></p>
     </div>
   </div>
@@ -59,10 +59,10 @@
 
     <h2>考え方</h2>
     <ol>
-      <li><strong>計算はサーバーで済ませる</strong>。月齢、日の出、METAR の読み解きなどは、feed を作るサーバー側で計算して値として入れておきます。端末の上では計算しません（式もスクリプトも書けません）</li>
+      <li><strong>計算はサーバーで済ませる</strong>。月齢、日の出、METAR の解読などは、feed を作るサーバー側で計算して値として入れておきます。端末上では計算しません（式もスクリプトも書けません）</li>
       <li><strong>画面は「型」を選んで「部品」をはめる</strong>。自由な配置はできません。そのかわり、見た目とリモコンの操作が Ulexite のほかの画面とそろい、フォーカスの順番も OS が決めます</li>
-      <li><strong>画面はエディタで作られる</strong>。ワールドでは、テレビを作るときに Ulexite が定義を読んで画面を組み立て、焼き込みます。実行中に起きるのは「データを読んで、変わった値をはめる」ことだけです。だから重くなりにくいのです</li>
-      <li><strong>URL はすべて焼き込み</strong>。Udon は実行中に URL を作れないので、読むファイル・画像の URL は定義の <code>assets</code> に全部書いておきます。地点ごとにファイルが違う場合も、地点の数だけ URL を書き出します（<code>each</code>）</li>
+      <li><strong>画面はエディタで作られる</strong>。ワールドでは、テレビを作るときに Ulexite が定義を読んで画面を組み立て、焼き込みます。実行中に起きるのは「データを読んで、変わった値を埋め込む」ことだけです。そのため、負荷を抑えられます</li>
+      <li><strong>URL はすべて焼き込み</strong>。Udon は実行中に URL を作れないので、読むファイル・画像の URL は定義の <code>assets</code> にすべて書いておきます。地点ごとにファイルが違う場合も、地点の数だけ URL を生成します（<code>each</code>）</li>
     </ol>
 
     <h2>ファイルの並び</h2>
@@ -71,7 +71,7 @@
   ulexite-app.json        マニフェスト。kind: declarative、runtimes.world.screens に定義のファイル
   app.screens.json        画面の定義（この章の本題）
   lang.json               翻訳表
-  feed.sample.json        feed の見本（エディタの検査とプレビューに使う）
+  feed.sample.json        feed のサンプル（エディタの検査とプレビューに使う）
   Textures/               アイコンなど
   NOTICE.txt              データや素材の出典</code></pre>
     <p>マニフェストでは、<code>kind</code> を <code>declarative</code> にして、<code>runtimes.world.screens</code> に定義のファイルの名前を書きます。</p>
@@ -99,7 +99,7 @@
           <tr><td><code>list-detail</code></td><td>左に一覧、右に選んだものの詳細</td><td>METAR、地震</td></tr>
           <tr><td><code>dashboard</code></td><td>カードの並び（数値・短い文・小さな表）</td><td>月の満ち欠け</td></tr>
           <tr><td><code>map</code></td><td>地図の下地に、画像・点・印を重ねる</td><td>雨雲、震源</td></tr>
-          <tr><td><code>grid</code></td><td>タイルの格子</td><td>ライブカメラ（まだ使えません）</td></tr>
+          <tr><td><code>grid</code></td><td>タイルの格子</td><td>ライブカメラ（未対応）</td></tr>
         </tbody>
       </table>
     </div>
@@ -122,17 +122,17 @@
       <table>
         <thead><tr><th>部品</th><th>内容</th><th>状態</th></tr></thead>
         <tbody>
-          <tr><td><code>text</code></td><td>文字。<code>style</code> で <code>caption</code>（補足）・<code>title</code>・<code>strong</code> など</td><td>使える</td></tr>
-          <tr><td><code>value</code></td><td>大きな数値と単位（と、横のアイコン）</td><td>使える</td></tr>
-          <tr><td><code>icon</code></td><td>同梱のアイコンを名前で</td><td>使える</td></tr>
-          <tr><td><code>badge</code>・<code>badges</code></td><td>色つきの札（警報の種類など）</td><td>使える</td></tr>
-          <tr><td><code>strip</code></td><td>横並びの小さなカード（週間予報など）</td><td>使える</td></tr>
-          <tr><td><code>list</code></td><td>一覧</td><td>使える</td></tr>
-          <tr><td><code>note</code></td><td>出典・注意書き</td><td>使える</td></tr>
-          <tr><td><code>image</code></td><td><code>assets</code> の画像</td><td>まだ</td></tr>
-          <tr><td><code>chart</code></td><td>折れ線・棒（点は12まで）</td><td>まだ</td></tr>
-          <tr><td><code>button</code></td><td>動作を呼ぶボタン</td><td>まだ</td></tr>
-          <tr><td><code>custom</code></td><td>U# で書いた部品をはめる</td><td>まだ</td></tr>
+          <tr><td><code>text</code></td><td>文字。<code>style</code> で <code>caption</code>（補足）・<code>title</code>・<code>strong</code> など</td><td>対応</td></tr>
+          <tr><td><code>value</code></td><td>大きな数値と単位（と、横のアイコン）</td><td>対応</td></tr>
+          <tr><td><code>icon</code></td><td>同梱のアイコンを名前で</td><td>対応</td></tr>
+          <tr><td><code>badge</code>・<code>badges</code></td><td>色付きのバッジ（警報の種類など）</td><td>対応</td></tr>
+          <tr><td><code>strip</code></td><td>横並びの小さなカード（週間予報など）</td><td>対応</td></tr>
+          <tr><td><code>list</code></td><td>一覧</td><td>対応</td></tr>
+          <tr><td><code>note</code></td><td>出典・注意書き</td><td>対応</td></tr>
+          <tr><td><code>image</code></td><td><code>assets</code> の画像</td><td>未対応</td></tr>
+          <tr><td><code>chart</code></td><td>折れ線・棒（点は12まで）</td><td>未対応</td></tr>
+          <tr><td><code>button</code></td><td>動作を呼ぶボタン</td><td>未対応</td></tr>
+          <tr><td><code>custom</code></td><td>U# で書いた部品を組み込む</td><td>未対応</td></tr>
         </tbody>
       </table>
     </div>
@@ -143,8 +143,8 @@
   { "text": "{{ area.current.wxText }}" }
 ] }</code></pre>
 
-    <h2>値のはめ込み</h2>
-    <p><code>{{ }}</code> の中に、値の<strong>道筋</strong>を書きます。</p>
+    <h2>値の埋め込み</h2>
+    <p><code>{{ }}</code> の中に、値の<strong>パス</strong>を書きます。</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>書き方</th><th>指すもの</th></tr></thead>
@@ -152,9 +152,9 @@
           <tr><td><code>{{ area.current.temp }}</code></td><td><code>data</code> の <code>id</code> が <code>area</code> の feed の、<code>current.temp</code></td></tr>
           <tr><td><code>{{ area.days[0].max }}</code></td><td>配列の0番目</td></tr>
           <tr><td><code>{{ settings.areas[0] }}</code></td><td>設定の値</td></tr>
-          <tr><td><code>{{ item.name }}</code></td><td>一覧・strip の中で、その1件</td></tr>
+          <tr><td><code>{{ item.name }}</code></td><td>一覧・strip の中で、該当の1件</td></tr>
           <tr><td><code>{{ selected.area }}</code></td><td>一覧で選んでいるもの（一覧に <code>"select": "area"</code> と書いたとき）</td></tr>
-          <tr><td><code>{{ common.warnings[selected.area] }}</code></td><td>道筋の中に、別の値を差し込む（式は書けません。差し込みだけ）</td></tr>
+          <tr><td><code>{{ common.warnings[selected.area] }}</code></td><td>パスの中に、別の値を差し込む（式は書けません。差し込みだけ）</td></tr>
           <tr><td><code>{{ common.quakes }}</code></td><td>共通の feed（地震・津波・警報など）</td></tr>
           <tr><td><code>t:weather.now</code></td><td>翻訳表のキー</td></tr>
         </tbody>
@@ -179,7 +179,7 @@
         </tbody>
       </table>
     </div>
-    <p>値がないときは「—」、データがまだ1つも読めていないときは「読み込み中…」、読めなかったときは「読み込めませんでした」を OS が出します。アプリで気にする必要はありません（古いときの「〇時〇分の情報」の表示は準備中）。</p>
+    <p>値がないときは「—」、データがまだ1つも読めていないときは「読み込み中…」、読めなかったときは「読み込めませんでした」を OS が出します。アプリで対応する必要はありません（古いときの「〇時〇分の情報」の表示は準備中）。</p>
 
     <h3>対応表 <code>maps</code></h3>
     <p>値を、文字・色・アイコンに対応させます。<code>"*"</code> は「それ以外」です。</p>
@@ -190,10 +190,10 @@
     <p>色は<strong>意味の名前</strong>で書きます：<code>danger</code>・<code>warning</code>・<code>caution</code>・<code>info</code>・<code>muted</code>。実際の色はテーマとユーザー補助（色の見分けやすさ）に合わせて OS が決めます。凡例など、色そのものに意味があるところだけ <code>#rrggbb</code> を使えます。</p>
     <p>警報・注意報には、気象庁のレベルの色に合わせた <code>level5</code>（特別警報・黒）・<code>level4</code>（危険警報・紫）・<code>level3</code>（警報・赤）・<code>level2</code>（注意報・黄）を使います。この4つはテーマで変わりません。色だけに頼らず、気象庁の名前（「レベル4大雨危険警報」など）を必ず一緒に出してください。</p>
     <p>震度には <code>int1</code>〜<code>int7</code> を使います（<code>int5l</code>・<code>int5u</code>、<code>int6l</code>・<code>int6u</code> は「5弱」「5強」「6弱」「6強」）。</p>
-    <p><strong>札の文字の色は OS が決めます</strong>。アプリから文字の色は指定できません。<code>level5</code>・<code>level4</code>・<code>level3</code> と <code>int1</code>・<code>int2</code>・<code>int3</code>・<code>int5u</code>・<code>int6l</code>・<code>int6u</code>・<code>int7</code> は白、<code>level2</code>・<code>int4</code>・<code>int5l</code> は暗い色になり、<code>level5</code> は明るい線で囲まれます（暗い画面に沈むため）。<code>danger</code>・<code>warning</code>・<code>caution</code>・<code>info</code>・<code>muted</code> は今までどおりです。文字が入りきらないとき（震度の「5弱」など2文字）は OS が自動で小さくする（約 0.75 倍）ので、大きさは指定しません。</p>
+    <p><strong>バッジの文字の色は OS が決めます</strong>。アプリから文字の色は指定できません。<code>level5</code>・<code>level4</code>・<code>level3</code> と <code>int1</code>・<code>int2</code>・<code>int3</code>・<code>int5u</code>・<code>int6l</code>・<code>int6u</code>・<code>int7</code> は白、<code>level2</code>・<code>int4</code>・<code>int5l</code> は暗い色になり、<code>level5</code> は明るい線で囲まれます（暗い画面に沈むため）。<code>danger</code>・<code>warning</code>・<code>caution</code>・<code>info</code>・<code>muted</code> は従来どおりです。文字が入りきらないとき（震度の「5弱」など2文字）は OS が自動で小さくする（約 0.75 倍）ので、大きさは指定しません。</p>
 
     <h3>表示の条件 <code>when</code></h3>
-    <p>道筋を書くと、その値があって、空でも false でもないときだけ表示します。比較（「震度4以上なら」など）は書けません。絞り込みが必要なら、サーバーで別の欄を作ってください。</p>
+    <p>パスを書くと、その値があって、空でも false でもないときだけ表示します。比較（「震度4以上なら」など）は書けません。絞り込みが必要なら、サーバーで別の欄を作ってください。</p>
     <pre class="code"><code>{ "size": "wide", "when": "common.warnings[selected.area]", "style": "alert", "parts": [ ... ] }</code></pre>
 
     <h2>設定</h2>
@@ -205,8 +205,8 @@
       <li><code>type</code>：<code>choice</code>（選択肢）・<code>toggle</code>（オン・オフ）・<code>order</code>（選んで並べる）</li>
       <li><code>scope</code>：<strong>必ず書きます</strong>。<code>local</code>（各自）・<code>global</code>（全員共通）・<code>creator</code>（ワールドの制作者が Unity で決めて焼き込む）</li>
       <li><strong>テレビは全員で見るので、画面に出る一覧は <code>global</code> にする</strong>のが基本です（選んでいる項目はもともと全員で同期するため、各自の一覧だと人によって別のものを指して壊れます）。<code>local</code> は音量のように、画面の見え方が人によって変わらないものに使います</li>
-      <li><code>order</code> は <code>pick</code> の選択ダイアログで、<strong>入っていない項目は末尾に足され、入っている項目（✓）は決定で消えます</strong>。<strong>最後の1つは消せません</strong>（1件以上）。<code>max</code> を超えて足そうとすると「これ以上入りません」とトーストが出ます。並び順は入れた順で、並べ替えは共通のダイアログではできません（アプリの画面側で <code>set</code> するか、消して入れ直します）</li>
-      <li>各自の設定は PlayerData に保存されます（保存の予算は <a href="rules.html">7章</a>）</li>
+      <li><code>order</code> は <code>pick</code> の選択ダイアログで、<strong>入っていない項目は末尾に追加され、入っている項目（✓）は決定で削除されます</strong>。<strong>最後の1つは削除できません</strong>（1件以上）。<code>max</code> を超えて追加しようとすると「これ以上入りません」というトーストが表示されます。並び順は入れた順で、並べ替えは共通のダイアログではできません（アプリの画面側で <code>set</code> するか、削除して追加し直します）</li>
+      <li>各自の設定は PlayerData に保存されます（保存容量の上限は <a href="rules.html">7章</a>）</li>
     </ul>
 
     <h2>読むファイルとタイミング</h2>
@@ -229,9 +229,9 @@
     </ul>
 
     <h2>feed の形</h2>
-    <p>feed はサーバーが作る JSON です。ほかの作者のアプリの feed は、アプリの開発者が信頼済みドメイン（自分の GitHub Pages など）に置き、URL を定義に書きます。共通の feed は Ulexite 公式が用意するものだけです。決まりは3つです。</p>
+    <p>feed はサーバーが作る JSON です。ほかの作者のアプリの feed は、アプリの開発者が信頼済みドメイン（自分の GitHub Pages など）に置き、URL を定義に書きます。共通の feed は Ulexite 公式が用意するものだけです。ルールは3つです。</p>
     <ol>
-      <li><code>version</code> を入れる。項目は<strong>足すだけ</strong>にして、意味を変えない</li>
+      <li><code>version</code> を入れる。項目は<strong>追加だけ</strong>にして、意味を変えない</li>
       <li>計算済みの値を入れる（端末は計算しない）</li>
       <li>小さく保つ（目安 1ファイル 50KB 以内）</li>
     </ol>
@@ -249,12 +249,12 @@
   "text": "{{ now.current.temp | num:0 | unit:℃ }}"
 }</code></pre>
 
-    <h2>確かめ方</h2>
+    <h2>確認方法</h2>
     <ol>
-      <li>定義と同じフォルダに feed の見本を置きます：<code>feed.sample.json</code>（全部の data）、<code>feed.&lt;data の id&gt;.sample.json</code>（その data だけ）、<code>common.sample.json</code>（共通の feed）</li>
-      <li><strong>Tools → Ulexite → データで書くアプリのプレビュー</strong> で、Play せずに見本の値をはめた画面が見られます。タブや選んでいる行も切り替えられます</li>
-      <li>同じ窓に検査の結果が出ます：道筋が見本に実在するか、URL のドメイン、文字のはみ出し</li>
-      <li><strong>Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）</strong> でテレビに組み込み、ClientSim や Build &amp; Test で確かめます</li>
+      <li>定義と同じフォルダに feed のサンプルを置きます：<code>feed.sample.json</code>（全部の data）、<code>feed.&lt;data の id&gt;.sample.json</code>（その data だけ）、<code>common.sample.json</code>（共通の feed）</li>
+      <li><strong>Tools → Ulexite → データで書くアプリのプレビュー</strong> で、Play せずにサンプルの値を入れた画面が見られます。タブや選んでいる行も切り替えられます</li>
+      <li>同じウィンドウに検査結果が表示されます：パスがサンプルに実在するか、URL のドメイン、文字のはみ出し</li>
+      <li><strong>Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）</strong> でテレビに組み込み、ClientSim や Build &amp; Test で確認します</li>
     </ol>
 
     <h2>地図（<code>map</code> 型）</h2>
@@ -270,7 +270,7 @@
     <h2>よくある質問</h2>
     <p><strong>Q. 「震度4以上だけ」のように絞り込みたい</strong><br>A. 書式では絞り込めません。サーバーで <code>quakes4plus</code> のような欄を作ってください。</p>
     <p><strong>Q. 画像を feed から出したい</strong><br>A. URL は焼き込みなので、feed からは <code>assets</code> の画像の ID を指します。feed の中に URL を書いても読めません。</p>
-    <p><strong>Q. ボタンを押して何かしたい</strong><br>A. 動作は OS が用意したものだけです：<code>open</code>（同じアプリの別の画面）、<code>openApp</code>（ほかのアプリを開く）、<code>play</code>（再生）、<code>set</code>（設定を変える）、<code>pick</code>（選択肢を選ぶ画面）。今使えるのは、一覧の下のボタン（<code>footer</code>）の <code>pick</code> だけです。<code>button</code> 部品と、ほかの動作は準備中です。</p>
+    <p><strong>Q. ボタンを押して何かしたい</strong><br>A. 動作は OS が用意したものだけです：<code>open</code>（同じアプリの別の画面）、<code>openApp</code>（ほかのアプリを開く）、<code>play</code>（再生）、<code>set</code>（設定を変える）、<code>pick</code>（選択肢を選ぶ画面）。現在使えるのは、一覧の下のボタン（<code>footer</code>）の <code>pick</code> だけです。<code>button</code> 部品と、ほかの動作は準備中です。</p>
 
     <nav class="pager" aria-label="ページの移動">
       <a href="world-native.html">← 3章 ワールドのアプリ（U#）</a>

@@ -53,7 +53,7 @@
     }
 
     if (app.releaseNotes && ja(app.releaseNotes)) {
-      html += '<h2>バージョン ' + esc(version) + ' の変更</h2>';
+      html += '<h2>バージョン ' + esc(version) + ' の変更点</h2>';
       html += '<p class="app-detail-text">' + rich(ja(app.releaseNotes)) + '</p>';
     }
 
@@ -78,12 +78,12 @@
     if (app.url) {
       html += '<h2>ダウンロード</h2>';
       html += '<p><a class="btn btn--primary app-detail-download" href="' + esc(app.url) + '" target="_blank" rel="noopener">zip をダウンロード</a></p>';
-      html += '<p class="muted">審査した版（v' + esc(version) + '）です。アプリストアの公開後は、ストアから入れられます。</p>';
+      html += '<p class="muted">審査済みのバージョン（v' + esc(version) + '）です。アプリストアの公開後は、ストアからインストールできます。</p>';
       if (app.sha256) {
         html += '<details class="app-detail-hash">' +
           '<summary>SHA-256（zip の確認用）</summary>' +
           '<p><code>' + esc(app.sha256) + '</code></p>' +
-          '<p class="muted">配布物が一致するかを確かめるための公開ハッシュです。秘密情報ではありません。</p>' +
+          '<p class="muted">配布物の一致を確認するための公開ハッシュです。秘密情報ではありません。</p>' +
         '</details>';
       }
     }

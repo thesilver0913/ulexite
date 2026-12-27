@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>デザイン言語 — Ulexite 開発者ガイド</title>
-  <meta name="description" content="Ulexite の画面の決まり。色、文字、形、フォーカス、文言の書き方。">
+  <meta name="description" content="Ulexite の画面のルール。色、文字、形、フォーカス、文言の書き方。">
   <meta name="theme-color" content="#f5f3ef">
   <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
   <meta property="og:title" content="デザイン言語 — Ulexite 開発者ガイド">
-  <meta property="og:description" content="Ulexite の画面の決まり。色、文字、形、フォーカス、文言。">
+  <meta property="og:description" content="Ulexite の画面のルール。色、文字、形、フォーカス、文言。">
   <meta property="og:type" content="article">
   <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
@@ -50,7 +50,7 @@
         <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><a href="index.html">開発者ガイド</a><span aria-hidden="true">/</span><span>6. デザイン言語</span>
       </nav>
       <h1 class="page-title">デザイン言語</h1>
-      <p class="page-lead">Ulexite のどの画面も、同じ色・文字・形の決まりで作ります。データで書くアプリは OS が自動でこの決まりに合わせます。U# で画面を作る人と、feed の文言を考える人は、この章を読んでください。</p>
+      <p class="page-lead">Ulexite のどの画面も、同じ色・文字・形のルールで作ります。データで書くアプリは OS が自動でこのルールに合わせます。U# で画面を作る人と、feed の文言を考える人は、この章をご覧ください。</p>
       <p class="page-meta"><span class="eyebrow">Chapter 6</span></p>
     </div>
   </div>
@@ -82,12 +82,12 @@
           <tr><td>区切り線</td><td><code>#3a3e44</code></td></tr>
           <tr><td>強調</td><td><code>#a8c7fa</code></td></tr>
           <tr><td>LIVE</td><td><code>#ff6b6b</code></td></tr>
-          <tr><td>トラック（進み具合の地）</td><td><code>#4a4e55</code></td></tr>
+          <tr><td>トラック（進捗バーの背景）</td><td><code>#4a4e55</code></td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li>U# から使うときは、App Services の <code>_Theme("名前")</code> で受け取ります（background・surface・surface2・dialog・text1〜text4・divider・accent・focus・live・track など）。色をコードに直接書くと、テーマを変えたときに浮いてしまいます</li>
+      <li>U# から使うときは、App Services の <code>_Theme("名前")</code> で受け取ります（background・surface・surface2・dialog・text1〜text4・divider・accent・focus・live・track など）。色をコードに直接書くと、テーマを変えたときに統一感が損なわれます</li>
       <li>データで書くアプリでは、色は意味の名前（<code>danger</code>・<code>warning</code>・<code>caution</code>・<code>info</code>・<code>muted</code>）で書きます。警報・注意報は気象庁のレベルの色 <code>level5</code>〜<code>level2</code>、METAR の飛行区分は <code>vfr</code>・<code>mvfr</code>・<code>ifr</code>・<code>lifr</code>（どちらもテーマで変わらない）</li>
     </ul>
 
@@ -114,24 +114,24 @@
       <li>フォーカスは必ずどこか1か所にあり、見失わないようにします。画面を開いたときに、最初にフォーカスする場所を決めてください</li>
     </ul>
 
-    <h3>書き方（文言）</h3>
+    <h3>文言の書き方</h3>
     <ul>
-      <li>やさしい日本語で、短く。専門用語には説明を添えます</li>
-      <li>ボタンは動詞で（「開く」「止める」「消す」）</li>
-      <li>エラーは、何が起きたかと、どうすればいいかを書きます（「読み込めませんでした。しばらくしてからもう一度」）</li>
+      <li>平易な日本語で、簡潔に。専門用語には説明を添えます</li>
+      <li>ボタンは短い動詞か動作の名詞で（「開く」「停止」「消去」）</li>
+      <li>エラーは、起きたことと対処方法を書きます（「読み込めませんでした。しばらくしてからもう一度」）</li>
       <li>数字と単位の間は詰めます（18℃、10分）。半角英数字の前後には空白を入れます（「METAR を更新」）</li>
-      <li>外部のデータを使う画面には出典を出します（<a href="rules.html">7章</a>）</li>
+      <li>外部のデータを使う画面には出典を表示します（<a href="rules.html">7章</a>）</li>
     </ul>
 
     <h2>今後</h2>
     <p>Companion とアバター端末の画面は、公開時にまとめます。</p>
 
     <h2>音</h2>
-    <p>既定の操作音は Ulexite が持っています（カーソル移動・決定・お知らせ・エラー・タイマー終了・アラーム）。アプリは App Services の操作音の窓口から鳴らし、自分で別の音を持ち込まないでください。</p>
+    <p>既定の操作音は Ulexite が持っています（カーソル移動・決定・お知らせ・エラー・タイマー終了・アラーム）。アプリは App Services の操作音の API から鳴らし、自分で別の音を持ち込まないでください。</p>
 
     <nav class="pager" aria-label="ページの移動">
       <a href="declarative.html">← 4章 データで書くアプリ</a>
-      <a href="rules.html">7章 守ること →</a>
+      <a href="rules.html">7章 遵守事項 →</a>
     </nav>
 
   </article>
