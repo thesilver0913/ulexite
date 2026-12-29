@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最初のアプリを作る — Ulexite 開発者ガイド</title>
+  <meta name="description" content="データで書くアプリを1つ作り、Ulexite TV で動作を確認するまでのガイド。開発キットの導入、ひな形の作成、feed と画面定義、プレビュー、申請前の検査。">
+  <meta name="theme-color" content="#f5f3ef">
+  <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
+  <meta property="og:title" content="最初のアプリを作る — Ulexite 開発者ガイド">
+  <meta property="og:description" content="データで書くアプリを1つ作り、Ulexite TV で動作を確認するまでの手順。">
+  <meta property="og:type" content="article">
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261102a">
+  <link rel="canonical" href="https://thesilver0913.github.io/ulexite/developers/first-app.html">
+  <meta property="og:site_name" content="Ulexite">
+  <meta property="og:url" content="https://thesilver0913.github.io/ulexite/developers/first-app.html">
+  <meta property="og:image" content="https://thesilver0913.github.io/ulexite/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html" aria-label="Ulexite ホーム">
+      <img src="../assets/img/logo/ulexite-icon-light.svg" alt="">
+      <span>Ulexite</span>
+    </a>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../#tv">製品</a></li>
+      <li><a href="../#get">入手</a></li>
+      <li><a href="../apps/index.html">アプリストア</a></li>
+      <li><a href="../guide/index.html">サポート</a></li>
+    </ul>
+    <a class="btn btn--primary btn--small nav__cta" href="../index.html#get">入手する</a>
+    <button class="nav__menu" id="nav-menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくず">
+        <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><a href="index.html">開発者ガイド</a><span aria-hidden="true">/</span><span>2. 最初のアプリを作る</span>
+      </nav>
+      <h1 class="page-title">最初のアプリを作る</h1>
+      <p class="page-lead">データで書くアプリを1つ作り、テレビで動くことを確認するまでの章です。所要時間は約30分です。</p>
+      <p class="page-meta"><span class="eyebrow">Chapter 2</span></p>
+    </div>
+  </div>
+
+  <article class="prose">
+
+    <p>例として、サーバーに置いた「今日のひとこと」を1枚の画面に表示するアプリ「ひとこと」を作ります。プログラムは書きません。書き方の詳しい説明は<a href="declarative.html">4章（データで書くアプリ）</a>にあります。この章では、その中から最小限だけを使います。</p>
+
+    <h2>2.1 開発キットをインストール</h2>
+    <ol>
+      <li>VCC（VRChat Creator Companion）で、ワールドのプロジェクトを用意します（Unity 2022.3.22f1、VRChat Worlds SDK 3.10.5 以上）</li>
+      <li>Ulexite と VizVid のリポジトリを VCC に追加します（<a href="../guide/index.html">導入ガイド</a>と同じ手順です）</li>
+      <li>プロジェクトに <strong>Ulexite Dev Kit</strong>（<code>vrc.ulexite.devkit</code>）を追加します。依存関係で Ulexite TV と VizVid も入ります</li>
+      <li>Unity を開き、<strong>Tools → Ulexite → 開発キット</strong>を開きます</li>
+    </ol>
+
+    <h2>2.2 不足しているものを確認</h2>
+    <p>開発キットのウィンドウの<strong>確認</strong>タブで、すべての行にチェックマークが付いているかを確認します。</p>
+    <ul>
+      <li>Unity 2022.3・VRChat Worlds SDK 3.10 以上・VizVid・Ulexite TV のバージョン</li>
+      <li>TextMeshPro の必須リソース（TMP Essentials）：入っていなければ<strong>追加</strong>を押します</li>
+      <li>U# のコンパイルにエラーがない</li>
+    </ul>
+    <p>チェックマークの付いていない行があれば、その行の案内に従って修正してから進みます。</p>
+
+    <h2>2.3 ひな形を作成</h2>
+    <p><strong>新しいアプリ</strong>タブで、次のように入力して作成します。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>欄</th><th>入力する内容</th><th>例</th></tr></thead>
+        <tbody>
+          <tr><td>アプリ ID</td><td>英小文字・数字・「-」で32文字まで。後から変更できません</td><td><code>hitokoto</code></td></tr>
+          <tr><td>パッケージ名</td><td>英小文字・数字・「.」「-」。自分のドメインかアカウントから始めます。<code>vrc.ulexite.</code> は公式用に予約されています</td><td><code>io.github.hinata.hitokoto</code></td></tr>
+          <tr><td>名前</td><td>日本語と英語</td><td>ひとこと／Hitokoto</td></tr>
+          <tr><td>作者</td><td>作者名</td><td>ひなた</td></tr>
+          <tr><td>種類</td><td><strong>データで書くアプリ</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>名前に「YouTube」「YT」は使えません（ひな形を作成するときに停止します）。</p>
+    <p><code>Packages/io.github.hinata.hitokoto/</code> に次のファイルができます。</p>
+    <pre class="code"><code>package.json          VPM のパッケージ情報（バージョンと作者はここが正）
+ulexite-app.json      マニフェスト（kind: declarative）
+app.screens.json      画面の定義
+lang.json             翻訳表
+feed.sample.json      feed のサンプル</code></pre>
+
+    <h2>2.4 feed を用意</h2>
+    <p>アプリが読むデータ（feed）を作ります。まずサンプルとして、<code>feed.sample.json</code> を次のように書き換えます。</p>
+    <pre class="code"><code>{
+  "version": 1,
+  "updatedAt": "2026-12-21T09:00:00+09:00",
+  "quote": { "text": "急がば回れ", "by": "ことわざ" }
+}</code></pre>
+    <p>同じ形のファイルを、<strong>信頼済みのドメイン</strong>に置きます。最も手軽なのは自分の GitHub Pages（<code>https://&lt;ユーザー名&gt;.github.io/</code>）です。ここでは <code>https://hinata.github.io/hitokoto/today.json</code> に置いたことにします。</p>
+    <ul>
+      <li><code>version</code> は必ず入れます。項目はあとから<strong>追加だけ</strong>にして、意味を変えません</li>
+      <li>1ファイル 50KB までを目安に、小さく保ちます</li>
+      <li>端末上では計算できないので、表示したい形の値をサーバーで作っておきます</li>
+    </ul>
+
+    <h2>2.5 画面を作成</h2>
+    <p><code>app.screens.json</code> を次のように書き換えます。</p>
+    <pre class="code"><code>{
+  "format": 1,
+  "lang": "lang.json",
+  "assets": {
+    "files": {
+      "today": { "url": "https://hinata.github.io/hitokoto/today.json" }
+    }
+  },
+  "data": [
+    { "id": "today", "file": "today", "every": "60m", "background": true }
+  ],
+  "tile": {
+    "icon": "info",
+    "text": "{{ today.quote.text }}"
+  },
+  "screen": {
+    "type": "dashboard",
+    "cards": [
+      { "size": "wide", "parts": [
+        { "text": "t:hitokoto.today", "style": "caption" },
+        { "text": "{{ today.quote.text }}", "style": "title" },
+        { "text": "{{ today.quote.by }}" }
+      ] }
+    ],
+    "note": [ "{{ t:hitokoto.updated }} {{ today.updatedAt | time:dayAware }}" ]
+  }
+}</code></pre>
+    <ul>
+      <li><code>assets.files</code>：読み込むファイルの URL です。Udon は実行中に URL を作れないので、ここにすべて書いておきます</li>
+      <li><code>data</code>：<code>today</code> を 60 分おきに読み込みます。<code>background: true</code> は、アプリを閉じていてもホームのタイルのために読み込む、という意味です</li>
+      <li><code>tile</code>：ホームのタイルに表示するもの</li>
+      <li><code>{{ today.quote.text }}</code>：<code>data</code> の <code>id</code> が <code>today</code> の feed の、<code>quote.text</code> の値です</li>
+      <li><code>note</code>：画面の下に小さく表示する補足（更新時刻・出典など）。アプリの名前は OS が上の帯に表示するので、画面には書きません</li>
+    </ul>
+    <p><code>lang.json</code> には、画面で使う言葉を追加します。</p>
+    <pre class="code"><code>{
+  "EN": { "_name": "English", "_vrclang": "en",
+          "hitokoto.name": "Hitokoto", "hitokoto.today": "Today's quote", "hitokoto.updated": "Updated" },
+  "JA": { "_name": "日本語", "_vrclang": "ja",
+          "hitokoto.name": "ひとこと", "hitokoto.today": "今日のひとこと", "hitokoto.updated": "更新" }
+}</code></pre>
+
+    <h2>2.6 プレビューで確認</h2>
+    <p><strong>Tools → Ulexite → データで書くアプリのプレビュー</strong>を開き、「ひとこと」を選びます。Play せずに、<code>feed.sample.json</code> の値を入れた画面が表示されます。</p>
+    <p>同じウィンドウに検査結果も表示されます。</p>
+    <ul>
+      <li>パス（<code>{{ }}</code> の中）がサンプルの feed にあるか</li>
+      <li>URL のドメインが信頼済みか</li>
+      <li>文字がはみ出していないか</li>
+    </ul>
+    <p>赤い行があれば修正します。</p>
+
+    <h2>2.7 テレビで動作確認</h2>
+    <ol>
+      <li><strong>Tools → Ulexite → テレビを作り直す（再設置と再紐づけ）</strong>を押します。プロジェクトの中のアプリが見つかり、テレビに組み込まれます</li>
+      <li>開発キットのウィンドウの<strong>Ulexite Emulator を開く</strong>を押し、<strong>専用シーンで Play</strong> を押します。テレビ1台だけの部屋で、本物の Udon が動きます</li>
+      <li>ウィンドウのリモコン（または矢印キー・Enter・Backspace・H）でホームのタイルを選び、「ひとこと」を開きます</li>
+      <li>Emulator の「データの差し替え」で、<code>today</code> に別の JSON を入れると、値が変わるのを確認できます</li>
+    </ol>
+    <p>最後に、自分のワールドで <strong>Build &amp; Test</strong> して、VRChat の中でも確認します。</p>
+
+    <h2>2.8 申請前の検査</h2>
+    <p>開発キットの<strong>申請前の検査</strong>タブで「ひとこと」を選び、検査します。ストアの審査と同じ項目です。</p>
+    <ul>
+      <li><code>package.json</code> とマニフェストのバージョン・作者がそろっているか</li>
+      <li>名前に「YouTube」「YT」がないか</li>
+      <li>サイズ</li>
+      <li>画面の定義の検査</li>
+      <li>翻訳表に <code>t:</code> のキーがそろっているか</li>
+    </ul>
+    <p>自分のワールドで使うだけなら、ここまでで終わりです。ほかのワールドの制作者にも使ってもらうには、<a href="publish.html">8章（公開する）</a>へ進みます。</p>
+
+    <nav class="pager" aria-label="ページの移動">
+      <a href="index.html">← 1章 はじめに</a>
+      <a href="world-native.html">3章 ワールドのアプリ（U#） →</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand"><img src="../assets/img/logo/ulexite-os-lockup-light.svg" alt="Ulexite OS"></div>
+      <div class="footer__cols">
+        <div>
+          <h4>製品</h4>
+          <ul>
+            <li><a href="../index.html#tv">Ulexite TV</a></li>
+            <li><a href="../index.html#store">Ulexite Store</a></li>
+            <li><a href="../index.html#apps">アプリ</a></li>
+            <li><a href="../apps/index.html">アプリストア</a></li>
+            <li><a href="../index.html#roadmap">ロードマップ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>サポート</h4>
+          <ul>
+            <li><a href="../guide/index.html">導入ガイド</a></li>
+            <li><a href="index.html">開発者ガイド</a></li>
+            <li><a href="../releases/index.html">リリースノート</a></li>
+            <li><a href="../contact/index.html">不具合の報告</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ulexite について</h4>
+          <ul>
+            <li><a href="https://x.com/UlexiteOfficial" rel="noopener">X @UlexiteOfficial</a></li>
+            <li><a href="https://thesilver0913.github.io/ulexite-catalog/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="https://thesilver0913.github.io/ulexite-catalog/license.html">利用規約（VN3 ライセンス）</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__fiction">※Ulexite・Ulexite Technologies は架空のブランドです。実在の企業とは関係ありません。</p>
+      <p>制作：葛城ひなた（<a href="https://x.com/k_hinata_vrc" rel="noopener">@k_hinata_vrc</a>）</p>
+      <p>VRChat は VRChat Inc. の商標です。YouTube は Google LLC の商標です。Ulexite TV はこれらの企業とは関係がなく、承認も受けていません。</p>
+      <p>© 2026 葛城ひなた</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    var btn = document.getElementById('nav-menu');
+    btn.addEventListener('click', function () {
+      var open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    document.querySelectorAll('#nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+</script>
+  <script src="../assets/js/nav.js?v=20261102a" defer></script>
+</body>
+</html>

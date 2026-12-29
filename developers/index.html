@@ -66,7 +66,7 @@
     <div class="note">
       <p><strong>このガイドは執筆中です。</strong>準備中の章は「準備中」と書いています。ワールドに Ulexite TV を置くだけの人は<a href="../guide/index.html">導入ガイド</a>をご覧ください。</p>
       <p>ガイドは日本語だけですが、アプリ名などの英語表記は必要です。アプリストアの表示に使うため、マニフェストの <code>name</code> は <code>ja</code> と <code>en</code> の両方が必須です（<a href="reference.html">9章</a>）。</p>
-      <p><strong>現在の状況：</strong>Ulexite TV は 0.4.0 ベータ版を VCC と BOOTH で公開しています。アプリを作るための開発キット（<code>vrc.ulexite.devkit</code>）は VCC での公開に向けて準備中です。<strong>そのため、開発キットを使ったアプリ開発とストアへの掲載申請は、配布開始後に始められます。</strong></p>
+      <p><strong>現在の状況：</strong>Ulexite TV は 0.4.0 ベータ版を VCC と BOOTH で公開しています。アプリを作るための Ulexite 開発キット（<code>vrc.ulexite.devkit</code>、ベータ版）も同じ VCC のリポジトリから導入できます。作成したアプリは自分のワールドにすぐ導入でき、アプリストアへの掲載は申請と審査を経て行います（<a href="publish.html">8章</a>）。</p>
     </div>
 
     <h2>章の一覧</h2>
@@ -75,13 +75,13 @@
         <thead><tr><th>章</th><th>内容</th><th>状態</th></tr></thead>
         <tbody>
           <tr><td>1. はじめに</td><td>Ulexite の全体像、アプリの種類、選び方</td><td>このページ</td></tr>
-          <tr><td>2. 最初のアプリを作る</td><td>データで書くアプリを1つ作り、エミュレーターで確認するまで</td><td>準備中</td></tr>
+          <tr><td><a href="first-app.html">2. 最初のアプリを作る</a></td><td>データで書くアプリを1つ作り、エミュレーターで確認するまで</td><td>公開</td></tr>
           <tr><td><a href="world-native.html">3. ワールドのアプリ（U#）</a></td><td>パッケージの形、Builder、App Services、フォーカス、ダイアログ、つまずきやすい点</td><td>公開</td></tr>
           <tr><td><a href="declarative.html">4. データで書くアプリ</a></td><td>画面の型、部品、値の埋め込み、feed の形</td><td>公開</td></tr>
           <tr><td>5. Portal のアプリ（今後）</td><td>—</td><td>今後</td></tr>
           <tr><td><a href="design.html">6. デザイン言語</a></td><td>色、文字、形、端末ごとのルール</td><td>公開</td></tr>
           <tr><td><a href="rules.html">7. 遵守事項</a></td><td>負荷を抑えるルール、保存容量の上限、外部サービスのルール、権限</td><td>公開</td></tr>
-          <tr><td>8. 公開する</td><td>マニフェスト、ストアへの申請と審査、提携アプリ、有料アプリ</td><td>準備中</td></tr>
+          <tr><td><a href="publish.html">8. 公開する</a></td><td>マニフェスト、ストアへの申請と審査、提携アプリ、有料アプリ</td><td>公開</td></tr>
           <tr><td><a href="reference.html">9. リファレンス</a></td><td>マニフェストの全項目、App Services の API、部品の一覧、テーマの色、アイコン</td><td>公開</td></tr>
         </tbody>
       </table>
@@ -128,7 +128,7 @@
 プログラムを書くアプリ（native）</code></pre>
     <p>迷ったら、まずデータで書くアプリで作れないか考えてください。Ulexite が最も推奨する形です。</p>
     <div class="note">
-      <p>2章（最初のアプリを作る）と8章（公開する）は準備中です。当面は、<a href="declarative.html">4章</a>の「確認方法」と、サンプルアプリ（時計・天気）を手がかりにしてください。</p>
+      <p>初めての方は<a href="first-app.html">2章（最初のアプリを作る）</a>から始めてください。データで書くアプリを1つ作って、テレビで動かすまでを約30分で体験できます。</p>
     </div>
 
     <h2 id="layers">層の分け方</h2>
@@ -165,7 +165,7 @@
     <h2 id="distribute">配布方法</h2>
     <ul>
       <li><strong>ワールド環境</strong>：アプリは VPM パッケージ（<code>vrc.ulexite.app.&lt;アプリID&gt;</code>）です。ワールドの制作者が Unity のアプリストア（エディタ拡張）から入れて、ワールドを再アップロードすると訪問者に届きます。公開後のワールドの中で、アプリを入れ替えることはできません</li>
-      <li>最初は公式アプリと、Ulexite が審査した<strong>提携アプリ</strong>だけを受け付けます（8章。準備中）</li>
+      <li>最初は公式アプリと、Ulexite が審査した<strong>提携アプリ</strong>だけを受け付けます（<a href="publish.html">8章</a>）</li>
     </ul>
 
     <h2 id="tools">開発に必要なもの（ワールド環境）</h2>
@@ -176,7 +176,7 @@
       <li>Ulexite TV（<code>vrc.ulexite.tv</code>）</li>
     </ul>
     <p>これらをまとめて入れられる <strong>Ulexite 開発キット</strong>（<code>vrc.ulexite.devkit</code>）があります。VCC で1つ入れると、上記のすべてと、Ulexite Emulator、「新しいアプリ」ウィザード、サンプルアプリ（ハローワールド・天気）、テスト用のシーン、申請前の検査がそろいます。入れると最初に「不足しているもの」の確認ウィンドウが開きます。</p>
-    <p>開発キットの VCC への配布は、Ulexite TV の公開に合わせて始めます。</p>
+    <p>開発キットも Ulexite TV と同じ VCC のリポジトリから入れられます。</p>
 
     <h2 id="terms">用語</h2>
     <div class="table-wrap">
@@ -207,7 +207,7 @@
 
     <nav class="pager" aria-label="ページの移動">
       <a href="../guide/index.html">← 導入ガイド</a>
-      <a href="world-native.html">3章 ワールドのアプリ（U#） →</a>
+      <a href="first-app.html">2章 最初のアプリを作る →</a>
     </nav>
 
   </article>

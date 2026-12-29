@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公開する — Ulexite 開発者ガイド</title>
+  <meta name="description" content="作成したアプリを自分のワールドへ導入する方法、および Ulexite のアプリストアへ申請・審査・掲載する手順。マニフェストの仕上げ、アイコンのルール、提携アプリと有料アプリ。">
+  <meta name="theme-color" content="#f5f3ef">
+  <link rel="icon" href="../assets/img/logo/ulexite-icon-light.svg" type="image/svg+xml">
+  <meta property="og:title" content="公開する — Ulexite 開発者ガイド">
+  <meta property="og:description" content="作成したアプリを公開する手順。マニフェストの仕上げ、申請、審査、掲載。">
+  <meta property="og:type" content="article">
+  <link rel="preload" href="../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/fonts.css?v=20261102a">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261102a">
+  <link rel="canonical" href="https://thesilver0913.github.io/ulexite/developers/publish.html">
+  <meta property="og:site_name" content="Ulexite">
+  <meta property="og:url" content="https://thesilver0913.github.io/ulexite/developers/publish.html">
+  <meta property="og:image" content="https://thesilver0913.github.io/ulexite/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a class="nav__brand" href="../index.html" aria-label="Ulexite ホーム">
+      <img src="../assets/img/logo/ulexite-icon-light.svg" alt="">
+      <span>Ulexite</span>
+    </a>
+    <ul class="nav__links" id="nav-links">
+      <li><a href="../#tv">製品</a></li>
+      <li><a href="../#get">入手</a></li>
+      <li><a href="../apps/index.html">アプリストア</a></li>
+      <li><a href="../guide/index.html">サポート</a></li>
+    </ul>
+    <a class="btn btn--primary btn--small nav__cta" href="../index.html#get">入手する</a>
+    <button class="nav__menu" id="nav-menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="パンくず">
+        <a href="../index.html">Ulexite</a><span aria-hidden="true">/</span><a href="index.html">開発者ガイド</a><span aria-hidden="true">/</span><span>8. 公開する</span>
+      </nav>
+      <h1 class="page-title">公開する</h1>
+      <p class="page-lead">作成したアプリを、ほかの人に使ってもらうまでの章です。</p>
+      <p class="page-meta"><span class="eyebrow">Chapter 8</span></p>
+    </div>
+  </div>
+
+  <article class="prose">
+
+    <p>アプリを使えるようにする方法は2つあります。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>方法</th><th>使う人</th><th>Ulexite の審査</th></tr></thead>
+        <tbody>
+          <tr><td>自分のワールドに導入</td><td>自分のワールドに来た人</td><td>不要</td></tr>
+          <tr><td>Ulexite のストアに掲載</td><td>Ulexite TV を置いた、ほかのワールドの制作者とその来場者</td><td>必要</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>8.1 自分のワールドに導入</h2>
+    <p>アプリのパッケージがプロジェクトの <code>Packages/</code> にあれば、<strong>Tools → Ulexite → テレビを作り直す</strong>でテレビに組み込まれます（<a href="first-app.html">2章</a>）。そのままワールドをアップロードすれば、来た人が使えます。</p>
+    <ul>
+      <li>アップロードの前に、開発キットの<strong>申請前の検査</strong>を通してください。ストアに掲載しない場合も、負荷やルールの確認になります</li>
+      <li>ワールドの公開の前に、<a href="../guide/index.html">導入ガイド</a>の注意事項（YouTube・気象庁・イベント・権利）も確認してください</li>
+    </ul>
+
+    <h2>8.2 ストアに掲載する前に</h2>
+
+    <h3>マニフェストを仕上げる</h3>
+    <p><code>ulexite-app.json</code> の次の欄を確認します。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>欄</th><th>書く内容</th></tr></thead>
+        <tbody>
+          <tr><td><code>version</code></td><td><code>package.json</code> の <code>version</code> と同じにします。更新のたびに上げます</td></tr>
+          <tr><td><code>name</code></td><td>日本語と英語。ストアとホームに表示されます</td></tr>
+          <tr><td><code>publisher</code></td><td>作者名。<code>package.json</code> の <code>author</code> とそろえます</td></tr>
+          <tr><td><code>category</code></td><td>ストアの区分</td></tr>
+          <tr><td><code>profiles</code></td><td>対応端末。現在は <code>tv</code></td></tr>
+          <tr><td><code>permissions</code></td><td>使用する権限。使わないものは書きません</td></tr>
+          <tr><td><code>budget</code></td><td>保存容量（<code>saveKB</code>）・開いたときの画像数（<code>imagesPerOpen</code>）・同期量（<code>syncBytes</code>）の見込み。<a href="rules.html">7章</a>の上限に収めます</td></tr>
+          <tr><td><code>releaseNotes</code></td><td>このバージョンの変更点（日本語と英語）</td></tr>
+          <tr><td><code>pricing</code></td><td>有料にする場合のみ（8.5）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>出典と素材</h3>
+    <ul>
+      <li>外部のデータや素材を使うときは、アプリ内に出典を表示し、<code>NOTICE.txt</code> にも書きます</li>
+      <li>他者の名前・ロゴ・画像は、利用許諾のあるものだけを使います。YouTube の名前とロゴ、気象庁のロゴは使えません</li>
+    </ul>
+
+    <h3>アイコン</h3>
+    <p>ストアとホームに表示するアイコンは、<a href="../apps/submit/index.html#icon">アイコンのルール</a>に沿って用意します。ルールは5つです。</p>
+
+    <h3>申請前の検査</h3>
+    <p>開発キットの<strong>申請前の検査</strong>で、赤い行がなくなるまで修正します。ストアの審査でも同じ項目を確認します。</p>
+
+    <h2>8.3 申請する</h2>
+    <ol>
+      <li>アプリを zip にまとめます（パッケージのフォルダ1つ。<code>Packages/&lt;パッケージ名&gt;/</code> の中身）。zip は、直接ダウンロードできる URL（GitHub のリリースなど）に置きます。審査が終わるまで差し替えないでください</li>
+      <li>Ulexite 公式サイトの<a href="../apps/submit/index.html">アプリの掲載を申請</a>ページから申請します。送信する項目：
+        <ul>
+          <li>申請の種類（新しいアプリ・掲載中のアプリの更新）</li>
+          <li>zip の URL</li>
+          <li>アプリ ID・パッケージ名・バージョン</li>
+          <li>feed の URL</li>
+          <li>Quest で確認したかどうか</li>
+          <li>連絡先</li>
+        </ul>
+      </li>
+      <li>Ulexite が審査します。修正が必要な箇所があれば、連絡先に通知します</li>
+    </ol>
+
+    <h2>8.4 審査と掲載</h2>
+    <ul>
+      <li><strong>審査項目</strong>：申請前の検査の項目、<a href="rules.html">7章</a>のルール（App Services のみ使用・読み込み枠・保存容量の上限・信頼済みドメイン）、出典、名前とアイコン、内容（公開のルールに合うか）</li>
+      <li><strong>掲載方法</strong>：審査した<strong>バージョンを固定して</strong>ストアのカタログに載せます。ワールドの制作者は Unity の設定ウィンドウの<strong>アプリストア</strong>からインストールします。インストールの際に、カタログに記録された値（SHA-256）と中身が一致するか検証します</li>
+      <li><strong>更新</strong>：新しいバージョンも、そのたびに申請して審査します。審査が済むまでは、前のバージョンのままです</li>
+      <li><strong>取り下げ</strong>：掲載後にルールに合わなくなった場合は、カタログから外します。すでに導入したワールドからは削除されません</li>
+    </ul>
+    <p>ワールドの来場者は、テレビのアプリストアから「インストールを申請」できます。これは<strong>ワールドの制作者に導入してほしいと伝える</strong>仕組みで、この章の「申請」（Ulexite への掲載申請）とは別のものです。</p>
+
+    <h2>8.5 提携アプリと有料アプリ</h2>
+    <ul>
+      <li><strong>提携アプリ</strong>：Ulexite がバージョンごとに審査し、Ulexite の鍵で署名したアプリです。ストアに「提携」と表示されます。今後の展開に合わせて受付を開始する予定です</li>
+      <li><strong>有料アプリ</strong>：<strong>Ulexite は決済を扱いません</strong>。販売するのは販売元で、ストアには「有料・[販売元]で購入」とリンクだけを表示します。マニフェストの <code>pricing</code>（<code>type</code> は <code>free</code>・<code>paid</code>・<code>freemium</code>、<code>seller</code>、<code>url</code>）に記載します</li>
+    </ul>
+
+    <nav class="pager" aria-label="ページの移動">
+      <a href="rules.html">← 7章 遵守事項</a>
+      <a href="reference.html">9章 リファレンス →</a>
+    </nav>
+
+  </article>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand"><img src="../assets/img/logo/ulexite-os-lockup-light.svg" alt="Ulexite OS"></div>
+      <div class="footer__cols">
+        <div>
+          <h4>製品</h4>
+          <ul>
+            <li><a href="../index.html#tv">Ulexite TV</a></li>
+            <li><a href="../index.html#store">Ulexite Store</a></li>
+            <li><a href="../index.html#apps">アプリ</a></li>
+            <li><a href="../apps/index.html">アプリストア</a></li>
+            <li><a href="../index.html#roadmap">ロードマップ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>サポート</h4>
+          <ul>
+            <li><a href="../guide/index.html">導入ガイド</a></li>
+            <li><a href="index.html">開発者ガイド</a></li>
+            <li><a href="../releases/index.html">リリースノート</a></li>
+            <li><a href="../contact/index.html">不具合の報告</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ulexite について</h4>
+          <ul>
+            <li><a href="https://x.com/UlexiteOfficial" rel="noopener">X @UlexiteOfficial</a></li>
+            <li><a href="https://thesilver0913.github.io/ulexite-catalog/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="https://thesilver0913.github.io/ulexite-catalog/license.html">利用規約（VN3 ライセンス）</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p class="footer__fiction">※Ulexite・Ulexite Technologies は架空のブランドです。実在の企業とは関係ありません。</p>
+      <p>制作：葛城ひなた（<a href="https://x.com/k_hinata_vrc" rel="noopener">@k_hinata_vrc</a>）</p>
+      <p>VRChat は VRChat Inc. の商標です。YouTube は Google LLC の商標です。Ulexite TV はこれらの企業とは関係がなく、承認も受けていません。</p>
+      <p>© 2026 葛城ひなた</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.getElementById('nav');
+    var btn = document.getElementById('nav-menu');
+    btn.addEventListener('click', function () {
+      var open = nav.getAttribute('data-open') === 'true';
+      nav.setAttribute('data-open', String(!open));
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+    document.querySelectorAll('#nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+</script>
+  <script src="../assets/js/nav.js?v=20261102a" defer></script>
+</body>
+</html>
