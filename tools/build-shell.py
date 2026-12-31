@@ -103,7 +103,7 @@ def footer(p):
             '      <img src="%sassets/img/logo/ulexite-os-lockup-light.svg" alt="Ulexite OS">\n%s\n    </div>\n'
             '    <p>Ulexite・Ulexite Technologies は架空のブランドです。実在の企業とは関係ありません。</p>\n'
             '    <p>VRChat は VRChat Inc. の商標です。YouTube は Google LLC の商標です。Ulexite TV はこれらの企業とは関係がなく、承認も受けていません。</p>\n'
-            '    <p>制作：葛城ひなた（<a href="https://x.com/k_hinata_vrc" target="_blank" rel="noopener">@k_hinata_vrc</a>）　© 2026 葛城ひなた</p>\n'
+            '    <p>制作：葛城ひなた（<a href="https://x.com/k_hinata_vrc" target="_blank" rel="noopener">@k_hinata_vrc</a>）　© 2027 葛城ひなた</p>\n'
             '</div></footer>' % (p, body))
 
 
