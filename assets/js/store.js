@@ -82,7 +82,12 @@
       '</dl><a class="panel report" href="../../contact/index.html">問題を報告' + NEXT + '</a>' +
       '<details class="dev"><summary>開発者向けの情報</summary><dl class="panel info">' + row('アプリ ID', code(a.id)) + row('パッケージ', code(a.package)) + row('SHA-256', code(a.sha256)) + '</dl></details></section></div>' +
       '<dialog class="sheet" aria-labelledby="sheet-title"><div class="sheet__in"><div class="sheet__app">' + tile(a) + '<h2 id="sheet-title">' + name + (mine ? 'を更新' : 'を入手') + '</h2></div>' +
-      '<ol><li>Unity で「Tools → Ulexite」を開く</li><li>アプリストアで「' + name + '」を選ぶ</li><li>ワールドをもう一度アップロード</li></ol>' +
+      '<ol>' + (mine
+        // VCC から入れたアプリは、Unity のアプリストアでは更新できない（本体だけを入れて、あとからアプリストアで足した場合はできる）
+        ? '<li>VCC で「Ulexite ' + name + '」を更新</li><li>Unity で「Tools → Ulexite → テレビを作り直す」を選ぶ</li>'
+        : '<li>Unity で「Tools → Ulexite → 設定」を開く</li><li>「アプリストア」で「' + name + '」をインストール</li>') +
+      '<li>ワールドをもう一度アップロード</li></ol>' +
+      (mine ? '<p class="small">Unity の「アプリストア」でインストールした場合は、「Tools → Ulexite → 設定」の「アプリストア」で「更新」を押します。</p>' : '') +
       '<button type="button" class="btn" data-close>閉じる</button>' + (zip ? '<a class="more" href="' + zip + '">zip をダウンロード</a>' : '') + '</div></dialog>' +
       '<dialog class="view" aria-label="画面"><button type="button" data-close aria-label="閉じる">' + CLOSE + '</button><img alt=""></dialog>';
     var sheet = root.querySelector('.sheet'), view = root.querySelector('.view'), big = view.querySelector('img');
