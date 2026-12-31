@@ -34,7 +34,7 @@ python3 check.py
 
 # アプリ個別ページの作り方
 
-`build-app-pages.py` は、アプリストアのカタログ JSON（`ulexite-store/v1/store.json`）から `apps/<id>/index.html` を作る。本文は `assets/js/app-detail.js` が同じ JSON から描く。
+`build-app-pages.py` は、アプリストアのカタログ JSON（`ulexite-store/v1/store.json`）から `apps/<id>/index.html` を作る。本文は `assets/js/store.js` が同じ JSON から描く。`assets/img/apps/<id>.webp` を置いたアプリは、`store.js` の `ICONS`（画面の画像は `SHOTS`）にも足す。
 
 ```
 python tools/build-app-pages.py https://thesilver0913.github.io/ulexite-store/v1/store.json

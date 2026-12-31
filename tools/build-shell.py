@@ -12,7 +12,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://thesilver0913.github.io/ulexite/"
-VERSION = "20270101a"
+VERSION = "20270101b"
 
 WORLD = "https://vrchat.com/home/world/wrld_aeeca037-b839-4343-af76-f7ad958c8e34/info"
 X = "https://x.com/UlexiteOfficial"
@@ -23,15 +23,8 @@ PRODUCTS = [
     ("Ulexite Store", "デモワールドで、さわってみる。", WORLD, "assets/img/store/store.webp", 1280, 720, True),
 ]
 
-# プリインストールのアプリ：名前、色、線の絵
-APPS = [
-    ("動画", "#d33a2c", '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>'),
-    ("URLプレイヤー", "#3a4a63", '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>'),
-    ("VRC放送局", "#2f6d8f", '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>'),
-    ("ライブラリ", "#6b5a3e", '<path d="M5 4v16M10 4v16M15 5l4 14.5"/>'),
-    ("時計", "#16181b", '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
-    ("天気", "#22344d", '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'),
-]
+# プリインストールのアプリ：名前、アイコン（assets/img/apps/ の画像）
+APPS = [("動画", "video"), ("URLプレイヤー", "urlplayer"), ("VRC放送局", "vrctv"), ("ライブラリ", "library"), ("時計", "clock"), ("天気", "weather")]
 
 CHEVRON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 BARS = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'
@@ -46,9 +39,8 @@ def a(p, href, body, cls=""):
 
 def icons(p, cls="icons", link=None):
     items = []
-    for name, color, path in APPS:
-        x = ('<i style="background:%s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
-             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg></i><b>%s</b>' % (color, path, name))
+    for name, icon in APPS:
+        x = '<i><img src="%sassets/img/apps/%s.webp" width="256" height="256" alt=""></i><b>%s</b>' % (p, icon, name)
         items.append("<li>%s</li>" % (a(p, link, x) if link else x))
     return '<ul class="%s">\n          %s\n        </ul>' % (cls, "\n          ".join(items))
 

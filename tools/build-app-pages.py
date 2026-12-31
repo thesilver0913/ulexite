@@ -6,7 +6,6 @@ import sys
 import urllib.request
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CAT = {"tools": "ツール", "info": "情報", "media": "メディア", "other": "その他"}
 
 source = sys.argv[1] if len(sys.argv) > 1 else "../ulexite-store/v1/store.json"
 if source.startswith("http://") or source.startswith("https://"):
@@ -31,6 +30,8 @@ TEMPLATE = """<!doctype html>
   <link rel="preload" href="../../assets/fonts/noto-sans-jp-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/fonts.css">
   <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/pages.css">
+  <link rel="stylesheet" href="../../assets/css/apps.css">
   <link rel="canonical" href="https://thesilver0913.github.io/ulexite/apps/{{ID}}/">
   <meta property="og:site_name" content="Ulexite">
   <meta property="og:url" content="https://thesilver0913.github.io/ulexite/apps/{{ID}}/">
@@ -43,34 +44,16 @@ TEMPLATE = """<!doctype html>
 
 <header class="nav"></header>
 
-<main>
-
-  <div class="page-head">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="パンくず">
-        <a href="../../index.html">Ulexite</a><span aria-hidden="true">/</span><a href="../index.html">アプリストア</a><span aria-hidden="true">/</span><span>{{NAME}}</span>
-      </nav>
-      <div class="app-detail-head">
-        <div class="app-detail-icon" id="app-icon" style="background:{{COLOR}}">{{ICON}}</div>
-        <div class="app-detail-copy">
-          <h1 class="page-title" id="app-title">{{NAME}}</h1>
-          <p class="page-lead" id="app-summary">{{SUMMARY}}</p>
-          <p class="page-meta" id="app-meta"><span class="badge">v{{VERSION}}</span><span>{{CATEGORY}}</span><span>{{OFFICIAL}}</span><span>{{AUTHOR}}</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <article class="prose" id="app-detail">
-    <p class="store-loading">アプリの情報を読み込み中…</p>
-    <noscript><p>このページには JavaScript が必要です。</p></noscript>
-  </article>
-
-</main>
+<main class="wide apps"><div class="wrap page" id="app-detail">
+  <a class="back" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>アプリストア</a>
+  <div class="app-head">{{ICON}}<div><h1>{{NAME}}</h1><p>{{AUTHOR}}</p></div></div>
+  <p class="about">{{DESCRIPTION}}</p>
+  <noscript><p>入手方法と詳しい情報の表示には JavaScript が必要です。</p></noscript>
+</div></main>
 
 <footer class="footer"></footer>
 
-<script src="../../assets/js/app-detail.js" defer></script>
+<script src="../../assets/js/store.js" defer></script>
 <script src="../../assets/js/nav.js" defer></script>
 </body>
 </html>
@@ -98,17 +81,17 @@ for app in apps:
     color = app.get("color", "#16181b")
     if not re.fullmatch(r"#[0-9a-fA-F]{3,8}", color):
         color = "#16181b"
-    icon_url = app.get("iconUrl", "")
-    icon = '<img src="%s" alt="">' % e(icon_url) if icon_url else ""
+    # assets/img/apps/<id>.webp があれば、それをアイコンにする。なければカタログの絵と色を使う
+    if os.path.exists(os.path.join(SITE, "assets", "img", "apps", app_id + ".webp")):
+        icon = '<img class="tile" src="../../assets/img/apps/%s.webp" width="256" height="256" alt="">' % app_id
+    else:
+        icon = '<span class="tile tile--mark" style="background:%s"><img src="%s" alt=""></span>' % (color, e(app.get("iconUrl", "")))
     out = (TEMPLATE
            .replace("{{ID}}", e(app_id))
            .replace("{{NAME}}", e(name))
            .replace("{{SUMMARY}}", e(summary))
-           .replace("{{COLOR}}", e(color))
            .replace("{{ICON}}", icon)
-           .replace("{{VERSION}}", e(app.get("version", "")))
-           .replace("{{CATEGORY}}", e(CAT.get(app.get("category"), app.get("category", ""))))
-           .replace("{{OFFICIAL}}", "公式" if app.get("official") else "提携")
+           .replace("{{DESCRIPTION}}", e(ja(app.get("description")) or summary))
            .replace("{{AUTHOR}}", e(app.get("author", ""))))
     dest = os.path.join(SITE, "apps", app_id)
     os.makedirs(dest, exist_ok=True)

@@ -1,0 +1,111 @@
+/* アプリストアの一覧と個別ページ。site.css・pages.css のあとに読む */
+.apps { --panel: #fff; --pill: #eceae5; }
+.apps .page { padding-block: clamp(40px, 6vw, 80px) clamp(72px, 9vw, 120px); }
+.apps h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.2; }
+.apps h2 { font-size: 15px; font-weight: 600; line-height: 1.6; letter-spacing: 0; color: var(--ink-2); padding: 0 4px 10px; }
+.apps__top { display: grid; grid-template-columns: 1fr minmax(280px, 420px); gap: 20px 40px; align-items: center; margin-bottom: clamp(32px, 4vw, 48px); }
+.find { position: relative; display: block; }
+.find svg { position: absolute; left: 20px; top: 17px; width: 22px; height: 22px; pointer-events: none; color: var(--ink-2); }
+.find input { width: 100%; height: 56px; padding: 0 24px 0 56px; border: 0; border-radius: 28px; background: var(--panel); color: var(--ink); font: inherit; font-size: 16px; }
+.find input::placeholder { color: var(--ink-3); }
+.find input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* 角の丸い面に、行を区切り線で並べる */
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; align-items: start; }
+.groups > * { min-width: 0; }
+.apps .panel { background: var(--panel); border-radius: 24px; padding: 4px 24px; }
+.panel > * + * { border-top: 1px solid var(--line); }
+.app { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: center; min-height: 96px; padding: 14px 0; }
+.app b { display: block; font-size: 17px; line-height: 1.5; }
+.app a { color: inherit; text-decoration: none; }
+.app a::after { content: ""; position: absolute; inset: 0; }
+.app:hover a { text-decoration: underline; text-underline-offset: 5px; }
+.app p { font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.app mark { background: none; color: #2a5ba8; }
+/* アイコンの画像は角丸を含む */
+.tile { width: 64px; height: 64px; flex: none; }
+/* 公式のアイコンがないアプリは、カタログの色の上に白い絵を置く */
+.tile--mark { display: grid; place-items: center; border-radius: 30%; }
+.apps .tile--mark img { width: 54%; height: 54%; object-fit: contain; }
+.pill { display: inline-grid; place-items: center; min-width: 76px; height: 40px; padding: 0 18px; border-radius: 20px; background: var(--pill); color: var(--accent-ink); font-size: 14px; font-weight: 700; }
+.state { font-size: 13px; color: var(--ink-3); }
+.none { padding: 40px 4px; color: var(--ink-2); }
+
+/* 個別ページ */
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 0 20px -6px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink-2); }
+.back:hover { text-decoration: underline; text-underline-offset: 5px; }
+.back svg { width: 20px; height: 20px; }
+.app-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.app-head .tile { width: 112px; height: 112px; }
+.app-head h1 { font-size: clamp(30px, 4vw, 44px); }
+.app-head p { font-size: 15px; color: var(--ink-2); }
+.app-head .btn { min-width: 220px; min-height: 56px; font-size: 16px; }
+.shots { display: flex; gap: 16px; margin: 36px calc(var(--gutter) * -1) 0; padding: 0 var(--gutter) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+.shots button { flex: 0 0 min(552px, 84%); padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--night); scroll-snap-align: start; cursor: zoom-in; }
+.shots img { width: 100%; aspect-ratio: 16 / 9; }
+.shots:has(button:only-child) button { flex-basis: min(760px, 100%); }
+.about { max-width: 42em; margin-top: 28px; }
+.apps .small { margin-top: 12px; }
+.app-body { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 32px; margin-top: 40px; align-items: start; }
+.app-body > * { min-width: 0; }
+.apps .notes { padding: 20px 24px 20px 44px; list-style: disc; }
+.notes li + li { border: 0; margin-top: 6px; }
+.notes li { font-size: 15px; line-height: 1.7; }
+.info > * { display: flex; justify-content: space-between; gap: 24px; align-items: center; min-height: 56px; padding: 12px 0; font-size: 15px; line-height: 1.6; }
+.info dt { flex: none; }
+.apps .info dd { color: var(--ink-2); text-align: right; overflow-wrap: anywhere; }
+.info a { flex: 1; display: flex; justify-content: space-between; text-decoration: none; }
+.info a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.info svg { width: 20px; height: 20px; color: var(--ink-3); }
+.dev { margin-top: 12px; }
+.dev summary { min-height: 44px; padding: 10px 4px; font-size: 14px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.dev code { font-size: 12px; background: none; padding: 0; }
+
+/* 入手の案内。PC は中央、スマホは下から */
+.apps dialog { border: 0; padding: 0; color: inherit; }
+.apps dialog::backdrop { background: rgba(16, 18, 20, .55); }
+.sheet { width: min(480px, calc(100% - 32px)); max-height: 88dvh; overflow: auto; border-radius: 28px; background: #fff; }
+.sheet__in { padding: 28px; }
+.sheet__app { display: flex; align-items: center; gap: 16px; }
+.sheet .tile { width: 56px; height: 56px; }
+.apps .sheet h2 { padding: 0; font-size: 22px; font-weight: 700; color: var(--ink); }
+.apps .sheet ol { margin: 22px 0 0; counter-reset: n; }
+.sheet li { counter-increment: n; display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 12px 0; font-size: 16px; line-height: 1.6; }
+.sheet li::before { content: counter(n); display: grid; place-items: center; width: 32px; height: 32px; margin-top: -3px; border-radius: 50%; background: var(--pill); font-size: 14px; font-weight: 700; }
+.sheet .btn { width: 100%; margin-top: 20px; }
+.sheet .more { display: block; margin-top: 8px; padding: 12px 0; text-align: center; font-size: 14px; }
+.apps .view { width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #0b0c0e; }
+.view img { position: absolute; inset: 0; margin: auto; width: min(94vw, calc(86dvh * 16 / 9)); }
+.view button { position: absolute; right: 16px; top: 16px; z-index: 1; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #2a2d32; color: #fff; cursor: pointer; }
+.view svg { width: 24px; height: 24px; }
+
+.join { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; margin-top: 56px; padding: 32px; border-radius: 24px; background: var(--night); color: #f1f1ef; }
+.apps .join h2 { padding: 0; font-size: 24px; font-weight: 700; color: inherit; }
+.apps .join .btns { margin: 0; }
+
+@media (max-width: 820px) {
+  .apps__top, .groups, .app-body { grid-template-columns: minmax(0, 1fr); }
+  .apps .page { padding-top: 28px; }
+  .apps .panel { padding: 4px 16px; border-radius: 20px; }
+  .apps .notes { padding: 16px 16px 16px 36px; }
+  .app { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; min-height: 84px; padding: 12px 0; }
+  .app .tile { width: 56px; height: 56px; }
+  .app-head { grid-template-columns: auto minmax(0, 1fr); gap: 20px; }
+  .app-head .tile { width: 88px; height: 88px; }
+  .app-head .btn { grid-column: 1 / -1; width: 100%; }
+  .shots { margin-top: 24px; gap: 12px; }
+  .shots button { border-radius: 16px; }
+  .join { padding: 28px 24px; }
+}
+@media (max-width: 600px) {
+  .sheet { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+}
+.apps .panel.notes > * { border: 0; }
+.join .btn--light { background: #fff; color: var(--ink); }
+.apps .panel { margin: 0; }
+@media (max-width: 820px) { .app:has(.state) { row-gap: 0; } .app .state { grid-column: 2; margin-top: 2px; } .app:has(.state) .tile { grid-row: 1 / 3; } .app > div { grid-column: 2; } .app .state { align-self: start; } }
+.app[hidden], .groups > [hidden] { display: none !important; }
+.apps a.report { display: flex; justify-content: space-between; align-items: center; min-height: 56px; margin-top: 12px; padding: 0 24px; font-size: 15px; text-decoration: none; }
+.report:hover { text-decoration: underline; text-underline-offset: 5px; }
+.report svg { width: 20px; height: 20px; color: var(--ink-3); }
+.app-body > section:only-child { grid-column: 1 / -1; }
