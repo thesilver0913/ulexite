@@ -1,0 +1,94 @@
+/* トップ・Ulexite TV・アプリ・サポートのページだけで使うスタイル。共通の色・メニュー・ボタンは site.css */
+.wide h1 { font-size: clamp(40px, 7.6vw, 88px); line-height: 1.14; letter-spacing: -.01em; }
+.wide h2 { font-size: clamp(30px, 5vw, 56px); line-height: 1.25; letter-spacing: -.01em; }
+.wide h3 { font-size: 20px; line-height: 1.5; }
+.wide ul, .wide ol, .wide dl, .wide dd, .wide figure { margin: 0; padding: 0; list-style: none; }
+.wide img { height: auto; }
+.wide .lead { margin-top: 20px; }
+.wide .btns { margin-top: 28px; }
+.wide [id] { scroll-margin-top: 56px; }
+.wide .icons { margin-top: 40px; }
+
+.small { font-size: 13px; color: var(--ink-3); line-height: 1.7; }
+.small--gap { margin-top: 16px; }
+.sec { padding: clamp(72px, 10vw, 136px) 0; }
+.sec--white { background: #fff; }
+.sec--tone { background: var(--tone); }
+.sec--tone .small { color: var(--ink-2); }
+.sec--dark { background: var(--night); color: #f1f1ef; }
+.sec--dark .lead, .sec--dark .small { color: #b4b8bf; }
+.sec--dark .more { color: var(--accent); }
+.sec--line { border-top: 1px solid #2b2e33; }
+.center { text-align: center; }
+.center .btns { justify-content: center; }
+.head { margin-bottom: clamp(28px, 4vw, 48px); }
+
+/* 製品の帯 */
+.bar { position: sticky; top: 0; z-index: 40; background: rgba(245,243,239,.95); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 22px; min-height: 56px; font-size: 13px; white-space: nowrap; }
+.bar strong { font-size: 18px; margin-right: auto; }
+.bar a:not(.btn) { padding: 12px 0; color: var(--ink-2); text-decoration: none; }
+.bar a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; }
+.bar .btn { min-height: 40px; padding: 0 18px; font-size: 13px; }
+@media (max-width: 720px) { .bar a:not(.btn) { display: none; } }
+
+/* 主役 */
+.hero { padding: clamp(44px, 6vw, 80px) 0 clamp(24px, 4vw, 56px); overflow: hidden; background: #fff; text-align: center; }
+.hero__name { font-size: clamp(20px, 2.4vw, 28px); font-weight: 700; line-height: 1.5; }
+.hero h1, .hero h2 { margin-top: 12px; }
+.hero .btns { justify-content: center; }
+.hero > img { width: min(1040px, 112%); max-width: none; margin: clamp(28px, 4vw, 48px) auto 0; position: relative; left: 3%; }
+@media (max-width: 720px) { .hero > img { width: 116%; left: -1%; } }
+
+/* 横幅いっぱいの写真 */
+.photo { background: var(--night); color: #fff; }
+.photo img { width: 100%; height: clamp(420px, 56vw, 760px); object-fit: cover; }
+.photo figcaption { padding: 36px 0 56px; }
+.photo__in { display: grid; grid-template-columns: 1fr auto; gap: 12px 40px; align-items: end; }
+.photo .lead { margin-top: 12px; color: #c9ccd1; }
+.photo .small { margin-top: 12px; color: #b4b8bf; }
+.photo .btns { margin: 0; }
+.photo .btn { background: #fff; color: var(--ink); }
+@media (max-width: 720px) { .photo__in { grid-template-columns: 1fr; } .photo img { height: 88vw; } .photo .btns { margin-top: 16px; } }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 7vw, 96px); align-items: center; }
+.two > * { min-width: 0; }
+@media (max-width: 820px) { .two { grid-template-columns: 1fr; } }
+.wide .icons--three { margin: 0; grid-template-columns: repeat(3, 1fr); }
+.rows { border-top: 1px solid var(--line); }
+.rows > * { border-bottom: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 4px 24px; }
+.rows dt { font-weight: 600; }
+.rows time { color: var(--ink-3); }
+@media (max-width: 600px) { .rows > * { grid-template-columns: 1fr; } }
+.list { display: grid; gap: 14px; font-size: 17px; }
+.list li { padding-top: 14px; border-top: 1px solid var(--line); }
+.sec--dark .list li { border-color: rgba(255,255,255,.18); }
+h2 + .list { margin-top: 28px; }
+.wide h2 + .list, .wide .gap { margin-top: 32px; }
+.screen { border-radius: clamp(8px, 1.4vw, 18px); border: clamp(5px, .9vw, 12px) solid #000; box-shadow: 0 0 0 1px #3a3e45; background: #000; width: 100%; }
+
+.get { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.wide .get { margin-top: 36px; }
+.get li { counter-increment: s; background: #fff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; }
+.get li::before { content: counter(s); font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 18px; color: var(--accent-ink); }
+.sec--white .get li { background: var(--paper); }
+.get p { font-size: 15px; color: var(--ink-2); margin: 6px 0 20px; }
+.get .btn { margin-top: auto; }
+@media (max-width: 820px) { .get { grid-template-columns: 1fr; } }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 1px solid var(--line); }
+.faq summary { padding: 18px 0; font-weight: 600; cursor: pointer; font-size: 17px; }
+.faq p { padding: 0 0 22px; color: var(--ink-2); }
+
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.cards a { background: #fff; border-radius: 20px; padding: 28px; text-decoration: none; }
+.cards a:hover h2, .cards a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
+.cards p { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
+.wide .cards h2 { font-size: 20px; line-height: 1.5; }
+.cards .cards__big { grid-column: 1 / -1; background: var(--ink); color: #fff; padding: clamp(28px, 5vw, 52px); }
+.wide .cards .cards__big h2 { font-size: clamp(24px, 3.4vw, 36px); line-height: 1.35; }
+.cards .cards__big p { color: #c9ccd1; font-size: 16px; }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+.wide .quote { margin: 0; }
+.sec--dark .btn--light { background: #fff; color: var(--ink); }

@@ -41,24 +41,7 @@ TEMPLATE = """<!doctype html>
 </head>
 <body data-app-id="{{ID}}">
 
-<header class="nav" id="nav">
-  <div class="wrap nav__inner">
-    <a class="nav__brand" href="../../index.html" aria-label="Ulexite ホーム">
-      <img src="../../assets/img/logo/ulexite-icon-light.svg" alt="">
-      <span>Ulexite</span>
-    </a>
-    <ul class="nav__links" id="nav-links">
-      <li><a href="../../index.html#tv">製品</a></li>
-      <li><a href="../../index.html#get">入手</a></li>
-      <li><a href="../index.html" aria-current="page">アプリストア</a></li>
-      <li><a href="../../guide/index.html">サポート</a></li>
-    </ul>
-    <a class="btn btn--primary btn--small nav__cta" href="../../index.html#get">入手する</a>
-    <button class="nav__menu" id="nav-menu" aria-label="メニュー" aria-expanded="false" aria-controls="nav-links">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-    </button>
-  </div>
-</header>
+<header class="nav"></header>
 
 <main>
 
@@ -70,7 +53,6 @@ TEMPLATE = """<!doctype html>
       <div class="app-detail-head">
         <div class="app-detail-icon" id="app-icon" style="background:{{COLOR}}">{{ICON}}</div>
         <div class="app-detail-copy">
-          <p class="eyebrow">Ulexite App Store</p>
           <h1 class="page-title" id="app-title">{{NAME}}</h1>
           <p class="page-lead" id="app-summary">{{SUMMARY}}</p>
           <p class="page-meta" id="app-meta"><span class="badge">v{{VERSION}}</span><span>{{CATEGORY}}</span><span>{{OFFICIAL}}</span><span>{{AUTHOR}}</span></p>
@@ -80,69 +62,14 @@ TEMPLATE = """<!doctype html>
   </div>
 
   <article class="prose" id="app-detail">
-    <p class="store-loading">アプリの情報を読み込んでいます…</p>
+    <p class="store-loading">アプリの情報を読み込み中…</p>
     <noscript><p>このページには JavaScript が必要です。</p></noscript>
   </article>
 
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__top">
-      <div class="footer__brand"><img src="../../assets/img/logo/ulexite-os-lockup-light.svg" alt="Ulexite OS"></div>
-      <div class="footer__cols">
-        <div>
-          <h4>製品</h4>
-          <ul>
-            <li><a href="../../index.html#tv">Ulexite TV</a></li>
-            <li><a href="../../index.html#store">Ulexite Store</a></li>
-            <li><a href="../../index.html#apps">アプリ</a></li>
-            <li><a href="../index.html">アプリストア</a></li>
-            <li><a href="../../index.html#roadmap">ロードマップ</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>サポート</h4>
-          <ul>
-            <li><a href="../../guide/index.html">導入ガイド</a></li>
-            <li><a href="../../developers/index.html">開発者ガイド</a></li>
-            <li><a href="../../releases/index.html">リリースノート</a></li>
-            <li><a href="../../contact/index.html">不具合の報告</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Ulexite について</h4>
-          <ul>
-            <li><a href="https://x.com/UlexiteOfficial" rel="noopener">X @UlexiteOfficial</a></li>
-            <li><a href="https://thesilver0913.github.io/ulexite-catalog/privacy.html">プライバシーポリシー</a></li>
-            <li><a href="https://thesilver0913.github.io/ulexite-catalog/license.html">利用規約（VN3 ライセンス）</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer__legal">
-      <p class="footer__fiction">※Ulexite・Ulexite Technologies は架空のブランドです。実在の企業とは関係ありません。</p>
-      <p>制作：葛城ひなた（<a href="https://x.com/k_hinata_vrc" rel="noopener">@k_hinata_vrc</a>）</p>
-      <p>VRChat は VRChat Inc. の商標です。YouTube は Google LLC の商標です。Ulexite TV はこれらの企業とは関係がなく、承認も受けていません。</p>
-      <p>© 2026 葛城ひなた</p>
-    </div>
-  </div>
-</footer>
+<footer class="footer"></footer>
 
-<script>
-  (function () {
-    var nav = document.getElementById('nav');
-    var btn = document.getElementById('nav-menu');
-    btn.addEventListener('click', function () {
-      var open = nav.getAttribute('data-open') === 'true';
-      nav.setAttribute('data-open', String(!open));
-      btn.setAttribute('aria-expanded', String(!open));
-    });
-    document.querySelectorAll('#nav-links a').forEach(function (a) {
-      a.addEventListener('click', function () { nav.setAttribute('data-open', 'false'); btn.setAttribute('aria-expanded', 'false'); });
-    });
-  })();
-</script>
 <script src="../../assets/js/app-detail.js" defer></script>
 <script src="../../assets/js/nav.js" defer></script>
 </body>
@@ -188,3 +115,5 @@ for app in apps:
     with open(os.path.join(dest, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(out)
     print("app", app_id, "->", dest)
+
+print("メニューとフッターを入れるため、続けて python tools/build-shell.py を実行してください")

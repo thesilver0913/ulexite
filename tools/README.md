@@ -41,3 +41,12 @@ python tools/build-app-pages.py https://thesilver0913.github.io/ulexite-store/v1
 ```
 
 カタログにアプリを足したら、このコマンドを実行して個別ページも足す（一覧は `assets/js/store.js` が実行時に読むので自動で増える）。
+
+# メニューとフッターの直し方
+
+`build-shell.py` の項目を直して実行すると、全ページのメニュー・フッター・アプリのアイコンの並びがそろう。CSS か JS を変えたときは `VERSION` も変える。
+
+```
+python tools/build-shell.py
+python tools/check.py
+```

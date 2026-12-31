@@ -78,7 +78,7 @@
     if (app.url) {
       html += '<h2>ダウンロード</h2>';
       html += '<p><a class="btn btn--primary app-detail-download" href="' + esc(app.url) + '" target="_blank" rel="noopener">zip をダウンロード</a></p>';
-      html += '<p class="muted">審査済みのバージョン（v' + esc(version) + '）です。アプリストアの公開後は、ストアからインストールできます。</p>';
+      html += '<p class="muted">審査済みのバージョン（v' + esc(version) + '）です。Unity の「Tools → Ulexite」から、アプリストアを開いて追加できます。</p>';
       if (app.sha256) {
         html += '<details class="app-detail-hash">' +
           '<summary>SHA-256（zip の確認用）</summary>' +

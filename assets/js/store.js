@@ -24,7 +24,7 @@
       '<h3>' + esc(ja(a.name)) + '</h3>' +
       '<p>' + esc(ja(a.summary)) + '</p>' +
       '<span class="store-card__meta"><span class="store-card__cat">' + esc(catName(a.category)) + '</span>' +
-      '<span class="store-pill">v' + esc(a.version) + '</span></span>' +
+      '<span>v' + esc(a.version) + '</span></span>' +
     '</a>';
   }
 
